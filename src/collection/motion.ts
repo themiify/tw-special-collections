@@ -53,8 +53,8 @@ export const motionManifestFields = [
     format: 'dropdown-list',
     required: false,
     options: [
-      { value: 'subtle', key: 'subtle', label: 'هادئة / Subtle' },
       { value: 'balanced', key: 'balanced', label: 'متوازنة / Balanced' },
+      { value: 'subtle', key: 'subtle', label: 'هادئة / Subtle' },
       { value: 'expressive', key: 'expressive', label: 'معبّرة / Expressive' },
     ],
     selected: [{ value: 'balanced', key: 'balanced', label: 'متوازنة / Balanced' }],
@@ -67,8 +67,8 @@ export const motionManifestFields = [
     format: 'dropdown-list',
     required: false,
     options: [
-      { value: 'slow', key: 'slow', label: 'بطيئة / Slow' },
       { value: 'normal', key: 'normal', label: 'طبيعية / Normal' },
+      { value: 'slow', key: 'slow', label: 'بطيئة / Slow' },
       { value: 'crisp', key: 'crisp', label: 'سريعة / Crisp' },
     ],
     selected: [{ value: 'normal', key: 'normal', label: 'طبيعية / Normal' }],
