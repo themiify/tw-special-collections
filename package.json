@@ -10,7 +10,11 @@
     "preview": "vite preview",
     "install-deps": "pnpm i",
     "tw-init": "pnpm exec tw-init",
-    "fix-twilight": "node scripts/fix-twilight.js"
+    "fix-twilight": "node scripts/fix-twilight.js",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "validate:manifest": "node scripts/validate-collection.mjs",
+    "test:visual": "node tests/review.cjs"
   },
   "devDependencies": {
     "@testing-library/dom": "^9.3.4",
@@ -25,7 +29,8 @@
     "typescript": "^5.7.3",
     "vite": "^5.0.0",
     "vitest": "^3.0.5",
-    "@salla.sa/twilight-bundles": "^0.1.0"
+    "@salla.sa/twilight-bundles": "^0.1.0",
+    "playwright-core": "^1.66.1"
   },
   "author": "fouadmogy105@gmail.com",
   "repository": {
@@ -34,8 +39,10 @@
   },
   "private": true,
   "dependencies": {
+    "@salla.sa/twilight-bundles": "0.1.63",
     "@salla.sa/twilight-bundles-starter-kit": "^0.1.57",
+    "gsap": "^3.15.1",
     "lit": "^3.2.1",
-    "@salla.sa/twilight-bundles": "0.1.63"
+    "swiper": "^14.5.0"
   }
 }

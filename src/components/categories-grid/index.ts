@@ -1,14 +1,19 @@
-import { css, html, LitElement } from "lit";
+import { css, html, LitElement, unsafeCSS } from "lit";
 import { property } from "lit/decorators.js";
 import { CategoriesGridConfig, CategoryItem } from "./types";
 
+import Swiper from 'swiper';
+import { Scrollbar, A11y } from 'swiper/modules';
+import coreStyles from 'swiper/css?inline';
+import scrollbarStyles from 'swiper/css/scrollbar?inline';
+import a11yStyles from 'swiper/css/a11y?inline';
 const DEFAULT_ITEMS: CategoryItem[] = [
   {
     card_type: false,
     title: "تيشيرتات",
     url: "",
     image:
-      "https://cdn.files.salla.network/other/2070588102/9a786fc9-9711-4ac3-af68-e8c34fc00b14-original.png",
+      "https://cdn.files.salla.network/other/720424048/f984fa4c-9cfe-4d04-9972-09076b2aadc0-thumbnail.webp",
     flex_width: 1,
     mobile_flex_width: 1,
   },
@@ -17,7 +22,7 @@ const DEFAULT_ITEMS: CategoryItem[] = [
     title: "قمصان",
     url: "",
     image:
-      "https://cdn.files.salla.network/other/2070588102/8c2ebba7-954e-4a98-92e5-9c569103a82c-original.png",
+      "https://cdn.files.salla.network/other/720424048/1de5820a-8e35-4d42-8743-8bf79a61b0dc-thumbnail.webp",
     flex_width: 1,
     mobile_flex_width: 1,
   },
@@ -26,7 +31,7 @@ const DEFAULT_ITEMS: CategoryItem[] = [
     title: "بناطيل",
     url: "",
     image:
-      "https://cdn.files.salla.network/other/2070588102/046fae12-5ca5-4564-a243-1dc9784b1b2f-original.png",
+      "https://cdn.files.salla.network/other/720424048/0a144b41-7f55-4159-b90d-e88000efc08a-thumbnail.webp",
     flex_width: 1,
     mobile_flex_width: 1,
   },
@@ -35,7 +40,7 @@ const DEFAULT_ITEMS: CategoryItem[] = [
     title: "جينس",
     url: "",
     image:
-      "https://cdn.files.salla.network/other/2070588102/291fe7a4-b33d-4d4b-b630-69f2ada44b8a-original.png",
+      "https://cdn.files.salla.network/other/720424048/65a759bb-01a6-42cd-9a5c-6de89585f277-thumbnail.webp",
     flex_width: 1,
     mobile_flex_width: 1,
   },
@@ -44,7 +49,7 @@ const DEFAULT_ITEMS: CategoryItem[] = [
     title: "فساتين",
     url: "",
     image:
-      "https://cdn.files.salla.network/other/2070588102/d5debf21-c18f-4a5a-87da-d2b6f458376a-original.png",
+      "https://cdn.files.salla.network/other/720424048/e954bb67-cdec-41c8-ac7c-f3bcbb6484fc-thumbnail.webp",
     flex_width: 1,
     mobile_flex_width: 1,
   },
@@ -53,7 +58,7 @@ const DEFAULT_ITEMS: CategoryItem[] = [
     title: "جاكيتات ومعاطف",
     url: "",
     image:
-      "https://cdn.files.salla.network/other/2070588102/3c0ca0a2-776c-40ac-b8a5-1d8c193b80e6-original.png",
+      "https://cdn.files.salla.network/other/720424048/db5bad15-a806-4d04-a9d4-8678033ae9b7-thumbnail.webp",
     flex_width: 1,
     mobile_flex_width: 1,
   },
@@ -62,7 +67,7 @@ const DEFAULT_ITEMS: CategoryItem[] = [
     title: "احذية",
     url: "",
     image:
-      "https://cdn.files.salla.network/other/2070588102/5bc26de5-2253-4cce-b36c-457569cf4c3c-original.png",
+      "https://cdn.files.salla.network/other/720424048/a4988ba7-0985-4bd2-bffd-54332227707d-thumbnail.webp",
     flex_width: 1,
     mobile_flex_width: 1,
   },
@@ -71,7 +76,7 @@ const DEFAULT_ITEMS: CategoryItem[] = [
     title: "ملابس كاجوال",
     url: "",
     image:
-      "https://cdn.files.salla.network/other/2070588102/69691b3f-38f5-44ea-a2bb-24106adc97ad-original.png",
+      "https://cdn.files.salla.network/other/720424048/061e2526-e4ce-4e74-9bf6-db462e1d6eb4-thumbnail.webp",
     flex_width: 1.2,
     mobile_flex_width: 1,
   },
@@ -90,7 +95,7 @@ const DEFAULT_ITEMS: CategoryItem[] = [
     title: "اكسسوارات",
     url: "",
     image:
-      "https://cdn.files.salla.network/other/2070588102/7226ccd0-003e-4754-b81e-50ae53847477-original.png",
+      "https://cdn.files.salla.network/other/720424048/71220a57-3313-4a18-b3c8-c602ee81a277-thumbnail.webp",
     flex_width: 1.4,
     mobile_flex_width: 1,
   },
@@ -99,7 +104,7 @@ const DEFAULT_ITEMS: CategoryItem[] = [
 export default class CategoriesGrid extends LitElement {
   @property({ type: Object }) config?: CategoriesGridConfig;
 
-  static styles = css`
+  static styles = [unsafeCSS(coreStyles), unsafeCSS(scrollbarStyles), unsafeCSS(a11yStyles), css`
     @import url("https://fonts.googleapis.com/css2?family=Oi&display=swap");
 
     :host {
@@ -188,45 +193,50 @@ export default class CategoriesGrid extends LitElement {
     .section-button {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 9px 22px;
-      border-radius: 9999px;
+      gap: 12px;
+      padding: 12px 24px;
+      border-radius: 0;
+      border: 1px solid var(--btnBg);
       background-color: var(--btnBg);
       color: var(--btnColor);
       text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
       position: relative;
       overflow: hidden;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      transition:
+        background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    :host([dir="rtl"]) .section-button,
+    [dir="rtl"] .section-button {
+      letter-spacing: 0.02em;
     }
 
     .section-button:hover {
-      background-color: #27272a;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+      background-color: transparent;
+      color: var(--btnBg);
     }
 
-    .animated-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: #22c55e;
-      box-shadow: 0 0 8px #22c55e;
-      animation: pulseDot 2s infinite ease-in-out;
+    .btn-arrow {
+      display: inline-block;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @keyframes pulseDot {
-      0%,
-      100% {
-        opacity: 1;
-        transform: scale(1);
-      }
-      50% {
-        opacity: 0.4;
-        transform: scale(0.75);
-      }
+    [dir="rtl"] .btn-arrow {
+      transform: scaleX(-1);
+    }
+
+    .section-button:hover .btn-arrow {
+      transform: translate(3px, -3px);
+    }
+
+    [dir="rtl"] .section-button:hover .btn-arrow {
+      transform: scaleX(-1) translate(3px, -3px);
     }
 
     /* Desktop View */
@@ -500,67 +510,25 @@ export default class CategoriesGrid extends LitElement {
         line-height: 150%;
       }
 
-      /* Mobile Slider / Swiper Mode */
-      .categories-grid-mobile.as-slider {
-        display: flex;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        overflow-y: hidden;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        scroll-behavior: smooth;
-        gap: 12px;
-        padding-bottom: 8px;
-        padding-top: 4px;
-        padding-left: 1rem;
-        padding-right: 1rem;
-        margin-left: -1rem;
-        margin-right: -1rem;
-        scrollbar-width: none;
-      }
-
-      .categories-grid-mobile.as-slider::-webkit-scrollbar {
-        display: none;
-      }
-
-      .categories-grid-mobile.as-slider .categories-grid-item {
-        flex: 0 0 calc(135px * var(--mobileFlexWidth, 1));
-        width: calc(135px * var(--mobileFlexWidth, 1));
-        aspect-ratio: auto;
-        min-height: 135px;
-        scroll-snap-align: start;
-        scroll-snap-stop: normal;
-      }
-
-      .slider-scrollbar {
-        display: none;
-      }
-
-      .categories-grid-mobile.as-slider + .slider-scrollbar {
-        display: block;
-        width: 90px;
-        height: 3px;
-        background: #e5e7eb;
-        border-radius: 9999px;
-        margin: 10px auto 0;
-        overflow: hidden;
-        position: relative;
-      }
-
-      .slider-scrollbar-thumb {
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        width: 35%;
-        background: #111827;
-        border-radius: 9999px;
-        transition: transform 0.08s ease-out;
-      }
+      .categories-grid-mobile.as-slider{display:block;overflow:hidden}
+      .as-slider .swiper-slide{width:calc(135px * var(--mobileFlexWidth,1));height:auto}
+      .as-slider .swiper-slide .categories-grid-item{min-height:135px;height:100%;aspect-ratio:auto}
+      .as-slider .swiper-scrollbar{position:relative;width:90px;inset:auto;margin:10px auto 0;--swiper-scrollbar-size:3px;--swiper-scrollbar-drag-bg-color:#111827}
     }
-  `;
-
+  `];
+  private slider?: Swiper;
+  private directionObserver = new MutationObserver(() => this.requestUpdate());
+  disconnectedCallback() { this.directionObserver.disconnect(); this.slider?.destroy(true, true); this.slider = undefined; super.disconnectedCallback() }
+  protected updated() {
+    const el = this.renderRoot.querySelector<HTMLElement>('.as-slider');
+    if (!el || !this.isConnected) { this.slider?.destroy(true, true); this.slider = undefined; return }
+    const direction = getComputedStyle(this).direction === 'rtl' ? 'rtl' : 'ltr';
+    if (!this.slider) this.slider = new Swiper(el, { modules: [Scrollbar, A11y], slidesPerView: 'auto', spaceBetween: 12, watchOverflow: true, speed: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300, scrollbar: { el: el.querySelector<HTMLElement>('.swiper-scrollbar') } });
+    this.slider.changeLanguageDirection(direction); this.slider.update();
+  }
   connectedCallback() {
+    this.directionObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['dir'] });
+    this.requestUpdate();
     super.connectedCallback();
     if (
       typeof document !== "undefined" &&
@@ -571,26 +539,6 @@ export default class CategoriesGrid extends LitElement {
       link.rel = "stylesheet";
       link.href = "https://fonts.googleapis.com/css2?family=Oi&display=swap";
       document.head.appendChild(link);
-    }
-  }
-
-  private handleMobileSliderScroll(e: Event) {
-    const el = e.currentTarget as HTMLElement;
-    if (!el) return;
-    const maxScroll = el.scrollWidth - el.clientWidth;
-    if (maxScroll <= 0) return;
-    const progress = Math.min(
-      Math.max(Math.abs(el.scrollLeft) / maxScroll, 0),
-      1,
-    );
-    const thumb = this.shadowRoot?.querySelector(
-      ".slider-scrollbar-thumb",
-    ) as HTMLElement;
-    if (thumb) {
-      const isRTL = getComputedStyle(el).direction === "rtl";
-      const travel = 58; // 90px total - 31.5px thumb = ~58px travel
-      const move = isRTL ? -progress * travel : progress * travel;
-      thumb.style.transform = `translateX(${move}px)`;
     }
   }
 
@@ -713,9 +661,8 @@ export default class CategoriesGrid extends LitElement {
       >
         <div class="categories-grid-media-wrapper">
           <div class="categories-grid-media">
-            ${
-              item.image
-                ? html`
+            ${item.image
+        ? html`
                     <img
                       src="${item.image}"
                       alt="${itemTitle}"
@@ -723,10 +670,10 @@ export default class CategoriesGrid extends LitElement {
                       decoding="async"
                     />
                   `
-                : html`<div
+        : html`<div
                     style="width: 100%; height: 100%; background: #e5e7eb;"
                   ></div>`
-            }
+      }
           </div>
         </div>
         <div class="categories-grid-overlay"></div>
@@ -761,9 +708,8 @@ export default class CategoriesGrid extends LitElement {
 
     const content = html`
       <div class="categories-grid-item-text-background">
-        ${
-          hasVideo
-            ? html`
+        ${hasVideo
+        ? html`
                 <video
                   playsinline
                   autoplay
@@ -773,30 +719,28 @@ export default class CategoriesGrid extends LitElement {
                   poster="${bannerPoster}"
                 >
                   <source src="${bannerVideo}" type="video/mp4" />
-                  ${
-                    hasImage
-                      ? html`<img src="${bannerPoster}" alt="${bannerText}" />`
-                      : html``
-                  }
+                  ${hasImage
+            ? html`<img src="${bannerPoster}" alt="${bannerText}" />`
+            : html``
+          }
                 </video>
               `
-            : hasImage
-              ? html`<img src="${bannerPoster}" alt="${bannerText}" />`
-              : html`<div
+        : hasImage
+          ? html`<img src="${bannerPoster}" alt="${bannerText}" />`
+          : html`<div
                   style="width: 100%; height: 100%; background: #f3f4f6;"
                 ></div>`
-        }
+      }
       </div>
-      ${
-        hasText
-          ? html`<div class="categories-grid-text">${bannerText}</div>`
-          : hasImage && !hasVideo
-            ? html`
+      ${hasText
+        ? html`<div class="categories-grid-text">${bannerText}</div>`
+        : hasImage && !hasVideo
+          ? html`
                 <div class="categories-grid-logo-direct">
                   <img src="${bannerPoster}" alt="Logo" />
                 </div>
               `
-            : html`<div class="categories-grid-text">LOGO</div>`
+          : html`<div class="categories-grid-text">LOGO</div>`
       }
     `;
 
@@ -931,33 +875,31 @@ export default class CategoriesGrid extends LitElement {
           --containerWidth: ${containerWidth};
         "
       >
-        ${
-          showHeader
-            ? html`
+        ${showHeader
+        ? html`
                 <div class="section-header-wrap">
                   <div class="section-header-text">
                     <h2 class="section-heading">${title}</h2>
                   </div>
-                  ${
-                    showButton
-                      ? html`
+                  ${showButton
+            ? html`
                           <div class="section-header-button">
                             <a
                               href="${buttonUrl || "#"}"
                               class="section-button"
                               aria-label="${buttonText}"
                             >
-                              <span class="animated-dot"></span>
                               <span class="btn-text">${buttonText}</span>
+                              <span class="btn-arrow" aria-hidden="true">↗</span>
                             </a>
                           </div>
                         `
-                      : html``
-                  }
+            : html``
+          }
                 </div>
               `
-            : html``
-        }
+        : html``
+      }
 
         <!-- Desktop View (2 Rows) -->
         <div class="categories-grid-desktop">
@@ -970,21 +912,7 @@ export default class CategoriesGrid extends LitElement {
         </div>
 
         <!-- Mobile View (Grid by default, or Swiper Slider) -->
-        <div
-          class="categories-grid-mobile ${isSlider ? "as-slider" : ""}"
-          @scroll="${isSlider ? this.handleMobileSliderScroll : null}"
-        >
-          ${mobileItems.map((item) => this.renderCard(item))}
-        </div>
-        ${
-          isSlider
-            ? html`
-                <div class="slider-scrollbar">
-                  <div class="slider-scrollbar-thumb"></div>
-                </div>
-              `
-            : html``
-        }
+        ${isSlider && mobileItems.length ? html`<div class="categories-grid-mobile swiper as-slider"><div class="swiper-wrapper">${mobileItems.map(item => html`<div class="swiper-slide" style=${'--mobileFlexWidth:' + (item.mobile_flex_width ?? item.flex_width_mobile ?? 1)}>${this.renderCard(item)}</div>`)}</div><div class="swiper-scrollbar"></div></div>` : html`<div class="categories-grid-mobile">${mobileItems.map(item => this.renderCard(item))}</div>`}
       </section>
     `;
   }

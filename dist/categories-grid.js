@@ -1,16 +1,162 @@
-import { LitElement as te, css as ie, html as r } from "lit";
-import { property as oe } from "lit/decorators.js";
-var re = Object.defineProperty, ae = (C, e, t, o) => {
-  for (var i = void 0, n = C.length - 1, s; n >= 0; n--)
-    (s = C[n]) && (i = s(e, t, i) || i);
-  return i && re(e, t, i), i;
+import { LitElement as ie, unsafeCSS as F, css as oe, html as g } from "lit";
+import { property as ae } from "lit/decorators.js";
+import { m as se, c as D, a as le, b as ne, d as ce, n as de, e as ge, f as fe, g as he, S as be, A as pe } from "./a11y-J3FE-zfU.js";
+const ue = ({ swiper: t, extendParams: e, on: a, emit: c }) => {
+  let n = !1, u = null, h = null, _ = 0, b = 0, m = 0, k = 0;
+  e({
+    scrollbar: {
+      el: null,
+      dragSize: "auto",
+      hide: !1,
+      draggable: !1,
+      snapOnRelease: !0,
+      lockClass: "swiper-scrollbar-lock",
+      dragClass: "swiper-scrollbar-drag",
+      scrollbarDisabledClass: "swiper-scrollbar-disabled",
+      horizontalClass: "swiper-scrollbar-horizontal",
+      verticalClass: "swiper-scrollbar-vertical"
+    }
+  }), t.scrollbar = {
+    el: null,
+    dragEl: null
+  };
+  function f() {
+    return t.params.scrollbar;
+  }
+  function v() {
+    const { rtlTranslate: r } = t, { dragEl: l } = t.scrollbar, s = t.params.loop ? t.progressLoop ?? 0 : t.progress;
+    let o = b, i = (m - b) * s;
+    r ? (i = -i, i > 0 ? (o = b - i, i = 0) : -i + b > m && (o = m + i)) : i < 0 ? (o = b + i, i = 0) : i + b > m && (o = m - i), t.isHorizontal() ? (l.style.transform = `translate3d(${i}px, 0, 0)`, l.style.width = `${o}px`) : (l.style.transform = `translate3d(0px, ${i}px, 0)`, l.style.height = `${o}px`);
+  }
+  function $() {
+    const r = f();
+    if (!r.el || !t.scrollbar.el)
+      return;
+    const { el: l } = t.scrollbar;
+    v(), r.hide && (u && clearTimeout(u), l.style.opacity = "1", u = setTimeout(() => {
+      l.style.opacity = "0", l.style.transitionDuration = "400ms";
+    }, 1e3));
+  }
+  function L(r) {
+    !f().el || !t.scrollbar.el || (t.scrollbar.dragEl.style.transitionDuration = `${r}ms`);
+  }
+  function w() {
+    const r = f();
+    if (!r.el || !t.scrollbar.el)
+      return;
+    const { scrollbar: l } = t, { dragEl: s, el: o } = l;
+    s.style.width = "", s.style.height = "", m = t.isHorizontal() ? o.offsetWidth : o.offsetHeight, k = t.size / (t.virtualSize + (t.params.slidesOffsetBefore ?? 0) - (t.params.centeredSlides ? t.snapGrid[0] : 0)), r.dragSize === "auto" ? b = m * k : b = parseInt(String(r.dragSize), 10), v(), k >= 1 ? o.style.display = "none" : o.style.display = "", r.hide && (o.style.opacity = "0"), t.params.watchOverflow && t.enabled && l.el.classList[t.isLocked ? "add" : "remove"](r.lockClass);
+  }
+  function C(r) {
+    var l, s, o, i;
+    return t.isHorizontal() ? r.clientX ?? ((s = (l = r.touches) == null ? void 0 : l[0]) == null ? void 0 : s.clientX) ?? 0 : r.clientY ?? ((i = (o = r.touches) == null ? void 0 : o[0]) == null ? void 0 : i.clientY) ?? 0;
+  }
+  function z(r) {
+    const { scrollbar: l, rtlTranslate: s } = t, { el: o } = l;
+    let i;
+    i = (C(r) - ge(o)[t.isHorizontal() ? "left" : "top"] - (_ !== null ? _ : b / 2)) / (m - b), i = Math.max(Math.min(i, 1), 0), s && (i = 1 - i);
+    const p = t.minTranslate() + (t.maxTranslate() - t.minTranslate()) * i;
+    t.updateProgress(p), t.setTranslate(p), t.updateActiveIndex(), t.updateSlidesClasses();
+  }
+  function S(r) {
+    const l = f(), { scrollbar: s, wrapperEl: o } = t, { el: i, dragEl: p } = s;
+    n = !0, _ = r.target === p ? C(r) - r.target.getBoundingClientRect()[t.isHorizontal() ? "left" : "top"] : null, r.preventDefault(), r.stopPropagation(), o.style.transitionDuration = "100ms", p.style.transitionDuration = "100ms", z(r), h && clearTimeout(h), i.style.transitionDuration = "0ms", l.hide && (i.style.opacity = "1"), t.params.cssMode && (t.wrapperEl.style.scrollSnapType = "none"), c("scrollbarDragStart", r);
+  }
+  function x(r) {
+    const { scrollbar: l, wrapperEl: s } = t, { el: o, dragEl: i } = l;
+    n && (r.cancelable && r.preventDefault(), z(r), s.style.transitionDuration = "0ms", o.style.transitionDuration = "0ms", i.style.transitionDuration = "0ms", c("scrollbarDragMove", r));
+  }
+  function y(r) {
+    const l = f(), { scrollbar: s, wrapperEl: o } = t, { el: i } = s;
+    n && (n = !1, t.params.cssMode && (t.wrapperEl.style.scrollSnapType = "", o.style.transitionDuration = ""), l.hide && (h && clearTimeout(h), h = de(() => {
+      i.style.opacity = "0", i.style.transitionDuration = "400ms";
+    }, 1e3)), c("scrollbarDragEnd", r), l.snapOnRelease && t.slideToClosest());
+  }
+  function E(r) {
+    const { scrollbar: l, params: s } = t, o = l.el;
+    if (!o)
+      return;
+    const i = s.passiveListeners ? { passive: !1, capture: !1 } : !1, p = s.passiveListeners ? { passive: !0, capture: !1 } : !1, B = r === "on" ? "addEventListener" : "removeEventListener";
+    o[B]("pointerdown", S, i), document[B]("pointermove", x, i), document[B]("pointerup", y, p);
+  }
+  function A() {
+    !f().el || !t.scrollbar.el || E("on");
+  }
+  function M() {
+    !f().el || !t.scrollbar.el || E("off");
+  }
+  function O() {
+    const { scrollbar: r, el: l } = t;
+    t.params.scrollbar = le(t, t.originalParams.scrollbar, t.params.scrollbar, { el: "swiper-scrollbar" });
+    const s = f();
+    if (!s.el)
+      return;
+    let o;
+    if (typeof s.el == "string" && t.isElement && (o = t.el.querySelector(s.el)), !o && typeof s.el == "string") {
+      if (o = document.querySelectorAll(s.el), !o.length)
+        return;
+    } else o || (o = s.el);
+    t.params.uniqueNavElements && typeof s.el == "string" && o.length > 1 && l.querySelectorAll(s.el).length === 1 && (o = l.querySelector(s.el)), o.length > 0 && (o = o[0]);
+    const i = o;
+    i.classList.add(t.isHorizontal() ? s.horizontalClass : s.verticalClass);
+    let p = null;
+    i && (p = i.querySelector(ne(s.dragClass)), p || (p = ce("div", s.dragClass), i.append(p))), Object.assign(r, {
+      el: i,
+      dragEl: p
+    }), s.draggable && A(), i && i.classList[t.enabled ? "remove" : "add"](...D(s.lockClass));
+  }
+  function T() {
+    const r = f(), l = t.scrollbar.el;
+    l && l.classList.remove(...D(t.isHorizontal() ? r.horizontalClass : r.verticalClass)), M();
+  }
+  a("changeDirection", () => {
+    if (!t.scrollbar || !t.scrollbar.el)
+      return;
+    const r = f();
+    se(t.scrollbar.el).forEach((s) => {
+      s.classList.remove(r.horizontalClass, r.verticalClass), s.classList.add(t.isHorizontal() ? r.horizontalClass : r.verticalClass);
+    });
+  }), a("init", () => {
+    f().enabled === !1 ? W() : (O(), w(), $());
+  }), a("update resize observerUpdate lock unlock changeDirection", () => {
+    w();
+  }), a("setTranslate", () => {
+    $();
+  }), a("setTransition", (r, l) => {
+    L(l);
+  }), a("enable disable", () => {
+    const { el: r } = t.scrollbar;
+    r && r.classList[t.enabled ? "remove" : "add"](...D(f().lockClass));
+  }), a("destroy", () => {
+    T();
+  });
+  const I = () => {
+    const r = f();
+    t.el.classList.remove(...D(r.scrollbarDisabledClass)), t.scrollbar.el && t.scrollbar.el.classList.remove(...D(r.scrollbarDisabledClass)), O(), w(), $();
+  }, W = () => {
+    const r = f();
+    t.el.classList.add(...D(r.scrollbarDisabledClass)), t.scrollbar.el && t.scrollbar.el.classList.add(...D(r.scrollbarDisabledClass)), T();
+  };
+  Object.assign(t.scrollbar, {
+    enable: I,
+    disable: W,
+    updateSize: w,
+    setTranslate: $,
+    init: O,
+    destroy: T
+  });
+}, me = ".swiper-scrollbar{border-radius:var(--swiper-scrollbar-border-radius, 10px);position:relative;touch-action:none;background:var(--swiper-scrollbar-bg-color, rgba(0, 0, 0, .1))}.swiper-scrollbar-disabled>.swiper-scrollbar,.swiper-scrollbar.swiper-scrollbar-disabled{display:none!important}.swiper-horizontal>.swiper-scrollbar,.swiper-scrollbar.swiper-scrollbar-horizontal{position:absolute;left:var(--swiper-scrollbar-sides-offset, 1%);bottom:var(--swiper-scrollbar-bottom, 4px);top:var(--swiper-scrollbar-top, auto);z-index:50;height:var(--swiper-scrollbar-size, 4px);width:calc(100% - 2 * var(--swiper-scrollbar-sides-offset, 1%))}.swiper-vertical>.swiper-scrollbar,.swiper-scrollbar.swiper-scrollbar-vertical{position:absolute;left:var(--swiper-scrollbar-left, auto);right:var(--swiper-scrollbar-right, 4px);top:var(--swiper-scrollbar-sides-offset, 1%);z-index:50;width:var(--swiper-scrollbar-size, 4px);height:calc(100% - 2 * var(--swiper-scrollbar-sides-offset, 1%))}.swiper-scrollbar-drag{height:100%;width:100%;position:relative;background:var(--swiper-scrollbar-drag-bg-color, rgba(0, 0, 0, .5));border-radius:var(--swiper-scrollbar-border-radius, 10px);left:0;top:0}.swiper-scrollbar-cursor-drag{cursor:move}.swiper-scrollbar-lock{display:none}";
+var ye = Object.defineProperty, xe = (t, e, a, c) => {
+  for (var n = void 0, u = t.length - 1, h; u >= 0; u--)
+    (h = t[u]) && (n = h(e, a, n) || n);
+  return n && ye(e, a, n), n;
 };
-const se = [
+const ve = [
   {
     card_type: !1,
     title: "تيشيرتات",
     url: "",
-    image: "https://cdn.files.salla.network/other/2070588102/9a786fc9-9711-4ac3-af68-e8c34fc00b14-original.png",
+    image: "https://cdn.files.salla.network/other/720424048/f984fa4c-9cfe-4d04-9972-09076b2aadc0-thumbnail.webp",
     flex_width: 1,
     mobile_flex_width: 1
   },
@@ -18,7 +164,7 @@ const se = [
     card_type: !1,
     title: "قمصان",
     url: "",
-    image: "https://cdn.files.salla.network/other/2070588102/8c2ebba7-954e-4a98-92e5-9c569103a82c-original.png",
+    image: "https://cdn.files.salla.network/other/720424048/1de5820a-8e35-4d42-8743-8bf79a61b0dc-thumbnail.webp",
     flex_width: 1,
     mobile_flex_width: 1
   },
@@ -26,7 +172,7 @@ const se = [
     card_type: !1,
     title: "بناطيل",
     url: "",
-    image: "https://cdn.files.salla.network/other/2070588102/046fae12-5ca5-4564-a243-1dc9784b1b2f-original.png",
+    image: "https://cdn.files.salla.network/other/720424048/0a144b41-7f55-4159-b90d-e88000efc08a-thumbnail.webp",
     flex_width: 1,
     mobile_flex_width: 1
   },
@@ -34,7 +180,7 @@ const se = [
     card_type: !1,
     title: "جينس",
     url: "",
-    image: "https://cdn.files.salla.network/other/2070588102/291fe7a4-b33d-4d4b-b630-69f2ada44b8a-original.png",
+    image: "https://cdn.files.salla.network/other/720424048/65a759bb-01a6-42cd-9a5c-6de89585f277-thumbnail.webp",
     flex_width: 1,
     mobile_flex_width: 1
   },
@@ -42,7 +188,7 @@ const se = [
     card_type: !1,
     title: "فساتين",
     url: "",
-    image: "https://cdn.files.salla.network/other/2070588102/d5debf21-c18f-4a5a-87da-d2b6f458376a-original.png",
+    image: "https://cdn.files.salla.network/other/720424048/e954bb67-cdec-41c8-ac7c-f3bcbb6484fc-thumbnail.webp",
     flex_width: 1,
     mobile_flex_width: 1
   },
@@ -50,7 +196,7 @@ const se = [
     card_type: !1,
     title: "جاكيتات ومعاطف",
     url: "",
-    image: "https://cdn.files.salla.network/other/2070588102/3c0ca0a2-776c-40ac-b8a5-1d8c193b80e6-original.png",
+    image: "https://cdn.files.salla.network/other/720424048/db5bad15-a806-4d04-a9d4-8678033ae9b7-thumbnail.webp",
     flex_width: 1,
     mobile_flex_width: 1
   },
@@ -58,7 +204,7 @@ const se = [
     card_type: !1,
     title: "احذية",
     url: "",
-    image: "https://cdn.files.salla.network/other/2070588102/5bc26de5-2253-4cce-b36c-457569cf4c3c-original.png",
+    image: "https://cdn.files.salla.network/other/720424048/a4988ba7-0985-4bd2-bffd-54332227707d-thumbnail.webp",
     flex_width: 1,
     mobile_flex_width: 1
   },
@@ -66,7 +212,7 @@ const se = [
     card_type: !1,
     title: "ملابس كاجوال",
     url: "",
-    image: "https://cdn.files.salla.network/other/2070588102/69691b3f-38f5-44ea-a2bb-24106adc97ad-original.png",
+    image: "https://cdn.files.salla.network/other/720424048/061e2526-e4ce-4e74-9bf6-db462e1d6eb4-thumbnail.webp",
     flex_width: 1.2,
     mobile_flex_width: 1
   },
@@ -83,67 +229,67 @@ const se = [
     card_type: !1,
     title: "اكسسوارات",
     url: "",
-    image: "https://cdn.files.salla.network/other/2070588102/7226ccd0-003e-4754-b81e-50ae53847477-original.png",
+    image: "https://cdn.files.salla.network/other/720424048/71220a57-3313-4a18-b3c8-c602ee81a277-thumbnail.webp",
     flex_width: 1.4,
     mobile_flex_width: 1
   }
-], $ = class $ extends te {
+], P = class P extends ie {
+  constructor() {
+    super(...arguments), this.directionObserver = new MutationObserver(() => this.requestUpdate());
+  }
+  disconnectedCallback() {
+    var e;
+    this.directionObserver.disconnect(), (e = this.slider) == null || e.destroy(!0, !0), this.slider = void 0, super.disconnectedCallback();
+  }
+  updated() {
+    var c;
+    const e = this.renderRoot.querySelector(".as-slider");
+    if (!e || !this.isConnected) {
+      (c = this.slider) == null || c.destroy(!0, !0), this.slider = void 0;
+      return;
+    }
+    const a = getComputedStyle(this).direction === "rtl" ? "rtl" : "ltr";
+    this.slider || (this.slider = new be(e, { modules: [ue, pe], slidesPerView: "auto", spaceBetween: 12, watchOverflow: !0, speed: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 300, scrollbar: { el: e.querySelector(".swiper-scrollbar") } })), this.slider.changeLanguageDirection(a), this.slider.update();
+  }
   connectedCallback() {
-    if (super.connectedCallback(), typeof document < "u" && !document.getElementById("font-oi-google")) {
+    if (this.directionObserver.observe(document.documentElement, { attributes: !0, attributeFilter: ["dir"] }), this.requestUpdate(), super.connectedCallback(), typeof document < "u" && !document.getElementById("font-oi-google")) {
       const e = document.createElement("link");
       e.id = "font-oi-google", e.rel = "stylesheet", e.href = "https://fonts.googleapis.com/css2?family=Oi&display=swap", document.head.appendChild(e);
     }
   }
-  handleMobileSliderScroll(e) {
-    var s;
-    const t = e.currentTarget;
-    if (!t) return;
-    const o = t.scrollWidth - t.clientWidth;
-    if (o <= 0) return;
-    const i = Math.min(
-      Math.max(Math.abs(t.scrollLeft) / o, 0),
-      1
-    ), n = (s = this.shadowRoot) == null ? void 0 : s.querySelector(
-      ".slider-scrollbar-thumb"
-    );
-    if (n) {
-      const g = getComputedStyle(t).direction === "rtl", d = 58, p = g ? -i * d : i * d;
-      n.style.transform = `translateX(${p}px)`;
-    }
-  }
   getItemUrl(e) {
-    const t = (o) => {
-      if (!o) return "#";
-      if (typeof o == "string") return o;
-      if (o.url) return o.url;
-      if (o.link) return o.link;
-      const i = o.value;
-      if (!i) return "#";
-      if (typeof i == "string" && (i.startsWith("/") || i.startsWith("http")))
-        return i;
-      switch (o.key) {
+    const a = (c) => {
+      if (!c) return "#";
+      if (typeof c == "string") return c;
+      if (c.url) return c.url;
+      if (c.link) return c.link;
+      const n = c.value;
+      if (!n) return "#";
+      if (typeof n == "string" && (n.startsWith("/") || n.startsWith("http")))
+        return n;
+      switch (c.key) {
         case "categories":
-          return `/categories/${i}`;
+          return `/categories/${n}`;
         case "products":
-          return `/products/${i}`;
+          return `/products/${n}`;
         case "brands":
-          return `/brands/${i}`;
+          return `/brands/${n}`;
         case "pages":
-          return `/pages/${i}`;
+          return `/pages/${n}`;
         case "blog_articles":
-          return `/blog/${i}`;
+          return `/blog/${n}`;
         case "blog_categories":
-          return `/blog/categories/${i}`;
+          return `/blog/categories/${n}`;
         default:
-          return i;
+          return n;
       }
     };
     if (e.source_url) {
       if (typeof e.source_url == "string") return e.source_url;
       if (Array.isArray(e.source_url) && e.source_url.length > 0)
-        return t(e.source_url[0]);
+        return a(e.source_url[0]);
       if (typeof e.source_url == "object")
-        return t(e.source_url);
+        return a(e.source_url);
     }
     return e.url || "#";
   }
@@ -156,104 +302,104 @@ const se = [
     if (typeof e.card_type == "string")
       return e.card_type === "banner" || e.card_type === "true" || e.card_type === "1";
     if (Array.isArray(e.card_type) && e.card_type.length > 0) {
-      const t = e.card_type[0];
-      return t === !0 || (t == null ? void 0 : t.value) === "banner" || (t == null ? void 0 : t.key) === "banner" || (t == null ? void 0 : t.value) === "true";
+      const a = e.card_type[0];
+      return a === !0 || (a == null ? void 0 : a.value) === "banner" || (a == null ? void 0 : a.key) === "banner" || (a == null ? void 0 : a.value) === "true";
     }
     return typeof e.card_type == "object" && e.card_type !== null ? e.card_type.value === "banner" || e.card_type.key === "banner" || e.card_type.value === !0 : !!e.banner_video_url;
   }
   getLocalizedValue(e) {
-    var t, o;
+    var a, c;
     if (!e) return "";
     if (typeof e == "string") return e;
     if (typeof e == "object") {
-      const i = document.documentElement.lang || typeof Salla < "u" && ((o = (t = Salla.lang) == null ? void 0 : t.get) == null ? void 0 : o.call(t)) || "ar";
-      return e[i] || e.ar || e.en || Object.values(e)[0] || "";
+      const n = document.documentElement.lang || typeof Salla < "u" && ((c = (a = Salla.lang) == null ? void 0 : a.get) == null ? void 0 : c.call(a)) || "ar";
+      return e[n] || e.ar || e.en || Object.values(e)[0] || "";
     }
     return String(e);
   }
   renderCategoryCard(e) {
-    const t = e.flex_width ?? 1, o = e.mobile_flex_width ?? e.flex_width_mobile ?? 1, i = this.getItemUrl(e), n = this.isTruthy(e.hide_on_mobile), s = this.getLocalizedValue(
+    const a = e.flex_width ?? 1, c = e.mobile_flex_width ?? e.flex_width_mobile ?? 1, n = this.getItemUrl(e), u = this.isTruthy(e.hide_on_mobile), h = this.getLocalizedValue(
       e.section_title || e.title || ""
     );
-    return r`
+    return g`
       <a
-        class="categories-grid-item ${n ? "hide-card-mobile" : ""}"
-        href="${i}"
-        aria-label="${s}"
+        class="categories-grid-item ${u ? "hide-card-mobile" : ""}"
+        href="${n}"
+        aria-label="${h}"
         style="
-          --flexWidth: ${t};
-          --mobileFlexWidth: ${o};
+          --flexWidth: ${a};
+          --mobileFlexWidth: ${c};
         "
       >
         <div class="categories-grid-media-wrapper">
           <div class="categories-grid-media">
-            ${e.image ? r`
+            ${e.image ? g`
                     <img
                       src="${e.image}"
-                      alt="${s}"
+                      alt="${h}"
                       loading="lazy"
                       decoding="async"
                     />
-                  ` : r`<div
+                  ` : g`<div
                     style="width: 100%; height: 100%; background: #e5e7eb;"
                   ></div>`}
           </div>
         </div>
         <div class="categories-grid-overlay"></div>
-        <div class="categories-grid-title">${s}</div>
+        <div class="categories-grid-title">${h}</div>
       </a>
     `;
   }
   renderBannerItem(e) {
-    var y, w, _, b, l;
-    const t = this.getLocalizedValue(
-      (e == null ? void 0 : e.section_title) ?? (e == null ? void 0 : e.title) ?? ((y = this.config) == null ? void 0 : y.banner_text)
-    ) || "LOGO", o = (e == null ? void 0 : e.banner_video_url) || ((w = this.config) == null ? void 0 : w.banner_video_url) || "", i = (e == null ? void 0 : e.image) || ((_ = this.config) == null ? void 0 : _.banner_image_url) || "https://skytheme-demo.myshopify.com/cdn/shop/files/preview_images/e932152ebad14476a49d44387417b987.thumbnail.0000000000_1100x.jpg?v=1790236176", n = (e == null ? void 0 : e.banner_theme) || ((b = this.config) == null ? void 0 : b.banner_theme) || "light", s = (e == null ? void 0 : e.flex_width) ?? ((l = this.config) == null ? void 0 : l.banner_flex_width) ?? 1.4, g = (e == null ? void 0 : e.mobile_flex_width) ?? (e == null ? void 0 : e.flex_width_mobile) ?? 1, d = e ? this.getItemUrl(e) : "#", p = d && d !== "#", m = this.isTruthy(e == null ? void 0 : e.hide_on_mobile), f = !!(o && o.trim() !== ""), h = i.trim() !== "", v = t.trim() !== "", x = r`
+    var w, C, z, S, x;
+    const a = this.getLocalizedValue(
+      (e == null ? void 0 : e.section_title) ?? (e == null ? void 0 : e.title) ?? ((w = this.config) == null ? void 0 : w.banner_text)
+    ) || "LOGO", c = (e == null ? void 0 : e.banner_video_url) || ((C = this.config) == null ? void 0 : C.banner_video_url) || "", n = (e == null ? void 0 : e.image) || ((z = this.config) == null ? void 0 : z.banner_image_url) || "https://skytheme-demo.myshopify.com/cdn/shop/files/preview_images/e932152ebad14476a49d44387417b987.thumbnail.0000000000_1100x.jpg?v=1790236176", u = (e == null ? void 0 : e.banner_theme) || ((S = this.config) == null ? void 0 : S.banner_theme) || "light", h = (e == null ? void 0 : e.flex_width) ?? ((x = this.config) == null ? void 0 : x.banner_flex_width) ?? 1.4, _ = (e == null ? void 0 : e.mobile_flex_width) ?? (e == null ? void 0 : e.flex_width_mobile) ?? 1, b = e ? this.getItemUrl(e) : "#", m = b && b !== "#", k = this.isTruthy(e == null ? void 0 : e.hide_on_mobile), f = !!(c && c.trim() !== ""), v = n.trim() !== "", $ = a.trim() !== "", L = g`
       <div class="categories-grid-item-text-background">
-        ${f ? r`
+        ${f ? g`
                 <video
                   playsinline
                   autoplay
                   loop
                   muted
                   preload="metadata"
-                  poster="${i}"
+                  poster="${n}"
                 >
-                  <source src="${o}" type="video/mp4" />
-                  ${h ? r`<img src="${i}" alt="${t}" />` : r``}
+                  <source src="${c}" type="video/mp4" />
+                  ${v ? g`<img src="${n}" alt="${a}" />` : g``}
                 </video>
-              ` : h ? r`<img src="${i}" alt="${t}" />` : r`<div
+              ` : v ? g`<img src="${n}" alt="${a}" />` : g`<div
                   style="width: 100%; height: 100%; background: #f3f4f6;"
                 ></div>`}
       </div>
-      ${v ? r`<div class="categories-grid-text">${t}</div>` : h && !f ? r`
+      ${$ ? g`<div class="categories-grid-text">${a}</div>` : v && !f ? g`
                 <div class="categories-grid-logo-direct">
-                  <img src="${i}" alt="Logo" />
+                  <img src="${n}" alt="Logo" />
                 </div>
-              ` : r`<div class="categories-grid-text">LOGO</div>`}
+              ` : g`<div class="categories-grid-text">LOGO</div>`}
     `;
-    return p ? r`
+    return m ? g`
         <a
-          class="categories-grid-item categories-grid-item-text text-background-${n} ${m ? "hide-card-mobile" : ""}"
-          href="${d}"
-          aria-label="${t}"
+          class="categories-grid-item categories-grid-item-text text-background-${u} ${k ? "hide-card-mobile" : ""}"
+          href="${b}"
+          aria-label="${a}"
           style="
-            --bannerFlexWidth: ${s};
-            --mobileFlexWidth: ${g};
+            --bannerFlexWidth: ${h};
+            --mobileFlexWidth: ${_};
             text-decoration: none;
           "
         >
-          ${x}
+          ${L}
         </a>
-      ` : r`
+      ` : g`
       <div
-        class="categories-grid-item categories-grid-item-text text-background-${n} ${m ? "hide-card-mobile" : ""}"
+        class="categories-grid-item categories-grid-item-text text-background-${u} ${k ? "hide-card-mobile" : ""}"
         style="
-          --bannerFlexWidth: ${s};
-          --mobileFlexWidth: ${g};
+          --bannerFlexWidth: ${h};
+          --mobileFlexWidth: ${_};
         "
       >
-        ${x}
+        ${L}
       </div>
     `;
   }
@@ -261,92 +407,82 @@ const se = [
     return this.isBannerCard(e) ? this.renderBannerItem(e) : this.renderCategoryCard(e);
   }
   render() {
-    var W, B, z, T, O, L, F, M, I, A, H, V, j, G, R, D, E, U, P, q, X, Y, J, K, N;
+    var I, W, r, l, s, o, i, p, B, j, V, R, q, G, U, X, N, Y, J, K, Q, Z, ee, te, re;
     const e = this.getLocalizedValue(
-      ((W = this.config) == null ? void 0 : W.section_title) ?? ((B = this.config) == null ? void 0 : B.title)
-    ) || "اكتشف التشكيلات المميزة", t = ((z = this.config) == null ? void 0 : z.show_header) ?? !0, o = this.getLocalizedValue((T = this.config) == null ? void 0 : T.button_text) || "عرض كل المجموعات", i = ((O = this.config) == null ? void 0 : O.button_url) || "", n = (((L = this.config) == null ? void 0 : L.show_button) ?? !0) && !!o, s = ((F = this.config) == null ? void 0 : F.block_radius) ?? 12, g = ((M = this.config) == null ? void 0 : M.row_height) ?? 160, d = ((I = this.config) == null ? void 0 : I.gap) ?? 12, p = ((A = this.config) == null ? void 0 : A.mobile_columns) ?? 3, m = ((H = this.config) == null ? void 0 : H.always_show_titles) ?? !1, f = this.isTruthy((V = this.config) == null ? void 0 : V.hide_on_desktop), h = this.isTruthy((j = this.config) == null ? void 0 : j.hide_on_mobile), v = ((G = this.config) == null ? void 0 : G.heading_color) || "#111827", x = ((R = this.config) == null ? void 0 : R.card_title_color) || "#ffffff", y = ((D = this.config) == null ? void 0 : D.button_bg_color) || "#111111", w = ((E = this.config) == null ? void 0 : E.button_text_color) || "#ffffff", _ = ((U = this.config) == null ? void 0 : U.section_bg_color) || "transparent";
-    let b = "100%";
-    if (((P = this.config) == null ? void 0 : P.container_width) !== void 0 && ((q = this.config) == null ? void 0 : q.container_width) !== null && ((X = this.config) == null ? void 0 : X.container_width) !== "") {
-      const a = String(this.config.container_width).trim();
-      b = a.endsWith("%") ? a : `${a}%`;
+      ((I = this.config) == null ? void 0 : I.section_title) ?? ((W = this.config) == null ? void 0 : W.title)
+    ) || "اكتشف التشكيلات المميزة", a = ((r = this.config) == null ? void 0 : r.show_header) ?? !0, c = this.getLocalizedValue((l = this.config) == null ? void 0 : l.button_text) || "عرض كل المجموعات", n = ((s = this.config) == null ? void 0 : s.button_url) || "", u = (((o = this.config) == null ? void 0 : o.show_button) ?? !0) && !!c, h = ((i = this.config) == null ? void 0 : i.block_radius) ?? 12, _ = ((p = this.config) == null ? void 0 : p.row_height) ?? 160, b = ((B = this.config) == null ? void 0 : B.gap) ?? 12, m = ((j = this.config) == null ? void 0 : j.mobile_columns) ?? 3, k = ((V = this.config) == null ? void 0 : V.always_show_titles) ?? !1, f = this.isTruthy((R = this.config) == null ? void 0 : R.hide_on_desktop), v = this.isTruthy((q = this.config) == null ? void 0 : q.hide_on_mobile), $ = ((G = this.config) == null ? void 0 : G.heading_color) || "#111827", L = ((U = this.config) == null ? void 0 : U.card_title_color) || "#ffffff", w = ((X = this.config) == null ? void 0 : X.button_bg_color) || "#111111", C = ((N = this.config) == null ? void 0 : N.button_text_color) || "#ffffff", z = ((Y = this.config) == null ? void 0 : Y.section_bg_color) || "transparent";
+    let S = "100%";
+    if (((J = this.config) == null ? void 0 : J.container_width) !== void 0 && ((K = this.config) == null ? void 0 : K.container_width) !== null && ((Q = this.config) == null ? void 0 : Q.container_width) !== "") {
+      const d = String(this.config.container_width).trim();
+      S = d.endsWith("%") ? d : `${d}%`;
     }
-    f ? this.setAttribute("hide-on-desktop", "") : this.removeAttribute("hide-on-desktop"), h ? this.setAttribute("hide-on-mobile", "") : this.removeAttribute("hide-on-mobile");
-    let l = !1;
-    const c = (Y = this.config) == null ? void 0 : Y.mobile_layout;
-    if (typeof c == "string")
-      l = c === "slider";
-    else if (Array.isArray(c) && c.length > 0) {
-      const a = c[0];
-      l = (a == null ? void 0 : a.value) === "slider" || (a == null ? void 0 : a.key) === "slider";
-    } else typeof c == "object" && c !== null && (l = c.value === "slider" || c.key === "slider");
-    ((J = this.config) == null ? void 0 : J.mobile_as_slider) !== void 0 && (l = !!this.config.mobile_as_slider);
-    const k = (K = this.config) != null && K.items && this.config.items.length > 0 ? this.config.items : se, S = ((N = this.config) == null ? void 0 : N.desktop_row1_count) ?? 6, Q = k.slice(0, S), Z = k.slice(S), ee = k.filter(
-      (a) => !this.isTruthy(a.hide_on_mobile)
+    f ? this.setAttribute("hide-on-desktop", "") : this.removeAttribute("hide-on-desktop"), v ? this.setAttribute("hide-on-mobile", "") : this.removeAttribute("hide-on-mobile");
+    let x = !1;
+    const y = (Z = this.config) == null ? void 0 : Z.mobile_layout;
+    if (typeof y == "string")
+      x = y === "slider";
+    else if (Array.isArray(y) && y.length > 0) {
+      const d = y[0];
+      x = (d == null ? void 0 : d.value) === "slider" || (d == null ? void 0 : d.key) === "slider";
+    } else typeof y == "object" && y !== null && (x = y.value === "slider" || y.key === "slider");
+    ((ee = this.config) == null ? void 0 : ee.mobile_as_slider) !== void 0 && (x = !!this.config.mobile_as_slider);
+    const E = (te = this.config) != null && te.items && this.config.items.length > 0 ? this.config.items : ve, A = ((re = this.config) == null ? void 0 : re.desktop_row1_count) ?? 6, M = E.slice(0, A), O = E.slice(A), T = E.filter(
+      (d) => !this.isTruthy(d.hide_on_mobile)
     );
-    return r`
+    return g`
       <section
-        class="categories-section ${m ? "always-titles" : ""} ${f ? "hide-on-desktop" : ""} ${h ? "hide-on-mobile" : ""}"
+        class="categories-section ${k ? "always-titles" : ""} ${f ? "hide-on-desktop" : ""} ${v ? "hide-on-mobile" : ""}"
         style="
-          --blockRadius: ${s}px;
-          --rowHeight: ${g}px;
-          --columnGap: ${d}px;
-          --rowGap: ${d + 1}px;
-          --mobileCols: ${p};
-          --headingColor: ${v};
-          --cardTitleColor: ${x};
-          --btnBg: ${y};
-          --btnColor: ${w};
-          --sectionBg: ${_};
-          --containerWidth: ${b};
+          --blockRadius: ${h}px;
+          --rowHeight: ${_}px;
+          --columnGap: ${b}px;
+          --rowGap: ${b + 1}px;
+          --mobileCols: ${m};
+          --headingColor: ${$};
+          --cardTitleColor: ${L};
+          --btnBg: ${w};
+          --btnColor: ${C};
+          --sectionBg: ${z};
+          --containerWidth: ${S};
         "
       >
-        ${t ? r`
+        ${a ? g`
                 <div class="section-header-wrap">
                   <div class="section-header-text">
                     <h2 class="section-heading">${e}</h2>
                   </div>
-                  ${n ? r`
+                  ${u ? g`
                           <div class="section-header-button">
                             <a
-                              href="${i || "#"}"
+                              href="${n || "#"}"
                               class="section-button"
-                              aria-label="${o}"
+                              aria-label="${c}"
                             >
-                              <span class="animated-dot"></span>
-                              <span class="btn-text">${o}</span>
+                              <span class="btn-text">${c}</span>
+                              <span class="btn-arrow" aria-hidden="true">↗</span>
                             </a>
                           </div>
-                        ` : r``}
+                        ` : g``}
                 </div>
-              ` : r``}
+              ` : g``}
 
         <!-- Desktop View (2 Rows) -->
         <div class="categories-grid-desktop">
           <div class="categories-row">
-            ${Q.map((a) => this.renderCard(a))}
+            ${M.map((d) => this.renderCard(d))}
           </div>
           <div class="categories-row">
-            ${Z.map((a) => this.renderCard(a))}
+            ${O.map((d) => this.renderCard(d))}
           </div>
         </div>
 
         <!-- Mobile View (Grid by default, or Swiper Slider) -->
-        <div
-          class="categories-grid-mobile ${l ? "as-slider" : ""}"
-          @scroll="${l ? this.handleMobileSliderScroll : null}"
-        >
-          ${ee.map((a) => this.renderCard(a))}
-        </div>
-        ${l ? r`
-                <div class="slider-scrollbar">
-                  <div class="slider-scrollbar-thumb"></div>
-                </div>
-              ` : r``}
+        ${x && T.length ? g`<div class="categories-grid-mobile swiper as-slider"><div class="swiper-wrapper">${T.map((d) => g`<div class="swiper-slide" style=${"--mobileFlexWidth:" + (d.mobile_flex_width ?? d.flex_width_mobile ?? 1)}>${this.renderCard(d)}</div>`)}</div><div class="swiper-scrollbar"></div></div>` : g`<div class="categories-grid-mobile">${T.map((d) => this.renderCard(d))}</div>`}
       </section>
     `;
   }
 };
-$.styles = ie`
+P.styles = [F(fe), F(me), F(he), oe`
     @import url("https://fonts.googleapis.com/css2?family=Oi&display=swap");
 
     :host {
@@ -435,45 +571,50 @@ $.styles = ie`
     .section-button {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 9px 22px;
-      border-radius: 9999px;
+      gap: 12px;
+      padding: 12px 24px;
+      border-radius: 0;
+      border: 1px solid var(--btnBg);
       background-color: var(--btnBg);
       color: var(--btnColor);
       text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
       position: relative;
       overflow: hidden;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      transition:
+        background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    :host([dir="rtl"]) .section-button,
+    [dir="rtl"] .section-button {
+      letter-spacing: 0.02em;
     }
 
     .section-button:hover {
-      background-color: #27272a;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+      background-color: transparent;
+      color: var(--btnBg);
     }
 
-    .animated-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: #22c55e;
-      box-shadow: 0 0 8px #22c55e;
-      animation: pulseDot 2s infinite ease-in-out;
+    .btn-arrow {
+      display: inline-block;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @keyframes pulseDot {
-      0%,
-      100% {
-        opacity: 1;
-        transform: scale(1);
-      }
-      50% {
-        opacity: 0.4;
-        transform: scale(0.75);
-      }
+    [dir="rtl"] .btn-arrow {
+      transform: scaleX(-1);
+    }
+
+    .section-button:hover .btn-arrow {
+      transform: translate(3px, -3px);
+    }
+
+    [dir="rtl"] .section-button:hover .btn-arrow {
+      transform: scaleX(-1) translate(3px, -3px);
     }
 
     /* Desktop View */
@@ -747,70 +888,17 @@ $.styles = ie`
         line-height: 150%;
       }
 
-      /* Mobile Slider / Swiper Mode */
-      .categories-grid-mobile.as-slider {
-        display: flex;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        overflow-y: hidden;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        scroll-behavior: smooth;
-        gap: 12px;
-        padding-bottom: 8px;
-        padding-top: 4px;
-        padding-left: 1rem;
-        padding-right: 1rem;
-        margin-left: -1rem;
-        margin-right: -1rem;
-        scrollbar-width: none;
-      }
-
-      .categories-grid-mobile.as-slider::-webkit-scrollbar {
-        display: none;
-      }
-
-      .categories-grid-mobile.as-slider .categories-grid-item {
-        flex: 0 0 calc(135px * var(--mobileFlexWidth, 1));
-        width: calc(135px * var(--mobileFlexWidth, 1));
-        aspect-ratio: auto;
-        min-height: 135px;
-        scroll-snap-align: start;
-        scroll-snap-stop: normal;
-      }
-
-      .slider-scrollbar {
-        display: none;
-      }
-
-      .categories-grid-mobile.as-slider + .slider-scrollbar {
-        display: block;
-        width: 90px;
-        height: 3px;
-        background: #e5e7eb;
-        border-radius: 9999px;
-        margin: 10px auto 0;
-        overflow: hidden;
-        position: relative;
-      }
-
-      .slider-scrollbar-thumb {
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        width: 35%;
-        background: #111827;
-        border-radius: 9999px;
-        transition: transform 0.08s ease-out;
-      }
+      .categories-grid-mobile.as-slider{display:block;overflow:hidden}
+      .as-slider .swiper-slide{width:calc(135px * var(--mobileFlexWidth,1));height:auto}
+      .as-slider .swiper-slide .categories-grid-item{min-height:135px;height:100%;aspect-ratio:auto}
+      .as-slider .swiper-scrollbar{position:relative;width:90px;inset:auto;margin:10px auto 0;--swiper-scrollbar-size:3px;--swiper-scrollbar-drag-bg-color:#111827}
     }
-  `;
-let u = $;
-ae([
-  oe({ type: Object })
-], u.prototype, "config");
-typeof u < "u" && u.registerSallaComponent("salla-categories-grid");
+  `];
+let H = P;
+xe([
+  ae({ type: Object })
+], H.prototype, "config");
+typeof H < "u" && H.registerSallaComponent("salla-categories-grid");
 export {
-  u as default
+  H as default
 };

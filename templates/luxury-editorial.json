@@ -1,0 +1,2765 @@
+{
+  "id": "a7fa2d6c-4a21-4cda-b428-b5ffa7872390",
+  "components": [
+    {
+      "title": "قطعة الموسم / The Signature Piece",
+      "icon": "sicon-layout-grid",
+      "name": "signature-piece",
+      "key": "34de6465-1a09-4743-bd31-3d4e8333011d",
+      "image": "https://cdn.files.salla.network/other/720424048/8cd45459-5f33-4657-bda8-71100416f13c-thumbnail.webp",
+      "fields": [
+        {
+          "id": "heading",
+          "label": "عنوان القسم / Heading",
+          "required": false,
+          "description": "عنوان القسم لهذا القسم / Configure heading for this section.",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "placeholder": "عنوان القسم / Heading",
+          "value": "المعطف اليومي"
+        },
+        {
+          "id": "intro",
+          "label": "وصف القسم / Introduction",
+          "required": false,
+          "description": "وصف القسم لهذا القسم / Configure introduction for this section.",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "placeholder": "وصف القسم / Introduction",
+          "value": "تفاصيل القصّة من الياقة حتى الحافة."
+        },
+        {
+          "id": "caption",
+          "label": "تعليق الصورة / Image caption",
+          "required": false,
+          "description": "تعليق الصورة لهذا القسم / Configure image caption for this section.",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "placeholder": "تعليق الصورة / Image caption",
+          "value": "تفاصيل القصّة"
+        },
+        {
+          "id": "layout",
+          "label": "التخطيط / Composition",
+          "required": false,
+          "description": "التخطيط لهذا القسم / Configure composition for this section.",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "options": [
+            {
+              "value": "portrait",
+              "key": "portrait",
+              "label": "بورتريه / Portrait spread"
+            },
+            {
+              "value": "campaign",
+              "key": "campaign",
+              "label": "حملة / Campaign strip"
+            }
+          ],
+          "selected": [
+            {
+              "value": "portrait",
+              "key": "portrait",
+              "label": "بورتريه / Portrait spread"
+            }
+          ]
+        },
+        {
+          "id": "image",
+          "label": "صورة الحملة / Campaign image",
+          "required": false,
+          "description": "صورة الحملة لهذا القسم / Configure campaign image for this section.",
+          "type": "string",
+          "format": "image",
+          "value": "https://cdn.files.salla.network/other/720424048/8cd45459-5f33-4657-bda8-71100416f13c-thumbnail.webp"
+        },
+        {
+          "id": "mobile",
+          "label": "صورة الجوال / Mobile crop",
+          "required": false,
+          "description": "صورة الجوال لهذا القسم / Configure mobile crop for this section.",
+          "type": "string",
+          "format": "image",
+          "value": ""
+        },
+        {
+          "id": "alt",
+          "label": "وصف الصورة / Alternative text",
+          "required": false,
+          "description": "وصف الصورة لهذا القسم / Configure alternative text for this section.",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "placeholder": "وصف الصورة / Alternative text",
+          "value": "معطف بني بتصميم مستقيم"
+        },
+        {
+          "id": "focus",
+          "label": "موضع القص / Crop focus",
+          "required": false,
+          "description": "موضع القص لهذا القسم / Configure crop focus for this section.",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "options": [
+            {
+              "value": "center",
+              "key": "center",
+              "label": "الوسط / Centre"
+            },
+            {
+              "value": "top",
+              "key": "top",
+              "label": "أعلى / Top"
+            },
+            {
+              "value": "bottom",
+              "key": "bottom",
+              "label": "أسفل / Bottom"
+            }
+          ],
+          "selected": [
+            {
+              "value": "center",
+              "key": "center",
+              "label": "الوسط / Centre"
+            }
+          ]
+        },
+        {
+          "id": "show_product",
+          "label": "عرض المنتج / Show product",
+          "required": false,
+          "description": "عرض المنتج لهذا القسم / Configure show product for this section.",
+          "type": "boolean",
+          "format": "switch",
+          "value": true
+        },
+        {
+          "id": "product",
+          "label": "المنتج / Product",
+          "required": false,
+          "description": "المنتج لهذا القسم / Configure product for this section.",
+          "type": "items",
+          "format": "dropdown-list",
+          "source": "products",
+          "multichoice": false,
+          "selected": [],
+          "conditions": [
+            {
+              "id": "show_product",
+              "operation": "=",
+              "value": true
+            }
+          ]
+        },
+        {
+          "id": "link",
+          "label": "رابط الوجهة / Destination URL",
+          "required": false,
+          "description": "رابط الوجهة لهذا القسم / Configure destination url for this section.",
+          "type": "string",
+          "format": "url",
+          "value": ""
+        },
+        {
+          "id": "cta",
+          "label": "نص الرابط / Link label",
+          "required": false,
+          "description": "نص الرابط لهذا القسم / Configure link label for this section.",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "placeholder": "نص الرابط / Link label",
+          "value": "اكتشفي المجموعة"
+        },
+        {
+          "id": "surface",
+          "label": "لون الخلفية / Background colour",
+          "required": false,
+          "description": "لون الخلفية لهذا القسم / Configure background colour for this section.",
+          "type": "string",
+          "format": "color",
+          "value": "#f7f5f1"
+        },
+        {
+          "id": "ink",
+          "label": "لون النص / Text colour",
+          "required": false,
+          "description": "لون النص لهذا القسم / Configure text colour for this section.",
+          "type": "string",
+          "format": "color",
+          "value": "#20201e"
+        },
+        {
+          "id": "motion_enabled",
+          "label": "تفعيل الحركة / Enable animations",
+          "type": "boolean",
+          "format": "switch",
+          "required": false,
+          "value": true
+        },
+        {
+          "id": "motion_intensity",
+          "label": "شدة الحركة / Animation intensity",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "required": false,
+          "options": [
+            {
+              "value": "subtle",
+              "key": "subtle",
+              "label": "هادئة / Subtle"
+            },
+            {
+              "value": "balanced",
+              "key": "balanced",
+              "label": "متوازنة / Balanced"
+            },
+            {
+              "value": "expressive",
+              "key": "expressive",
+              "label": "معبّرة / Expressive"
+            }
+          ],
+          "selected": [
+            {
+              "value": "balanced",
+              "key": "balanced",
+              "label": "متوازنة / Balanced"
+            }
+          ]
+        },
+        {
+          "id": "motion_speed",
+          "label": "سرعة الحركة / Animation speed",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "required": false,
+          "options": [
+            {
+              "value": "slow",
+              "key": "slow",
+              "label": "بطيئة / Slow"
+            },
+            {
+              "value": "normal",
+              "key": "normal",
+              "label": "طبيعية / Normal"
+            },
+            {
+              "value": "crisp",
+              "key": "crisp",
+              "label": "سريعة / Crisp"
+            }
+          ],
+          "selected": [
+            {
+              "value": "normal",
+              "key": "normal",
+              "label": "طبيعية / Normal"
+            }
+          ]
+        },
+        {
+          "id": "motion_style",
+          "label": "أسلوب الدخول / Entrance style",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "required": false,
+          "options": [
+            {
+              "value": "editorial",
+              "key": "editorial",
+              "label": "تحريري / Editorial"
+            },
+            {
+              "value": "architectural",
+              "key": "architectural",
+              "label": "معماري / Architectural"
+            },
+            {
+              "value": "fluid",
+              "key": "fluid",
+              "label": "انسيابي / Fluid"
+            }
+          ],
+          "selected": [
+            {
+              "value": "editorial",
+              "key": "editorial",
+              "label": "تحريري / Editorial"
+            }
+          ]
+        },
+        {
+          "id": "image_reveal",
+          "label": "ظهور الصورة / Image reveal",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "required": false,
+          "options": [
+            {
+              "value": "curtain",
+              "key": "curtain",
+              "label": "ستارة / Curtain"
+            },
+            {
+              "value": "iris",
+              "key": "iris",
+              "label": "إطار / Iris"
+            },
+            {
+              "value": "scale",
+              "key": "scale",
+              "label": "تكبير ناعم / Soft scale"
+            },
+            {
+              "value": "none",
+              "key": "none",
+              "label": "بدون / None"
+            }
+          ],
+          "selected": [
+            {
+              "value": "curtain",
+              "key": "curtain",
+              "label": "ستارة / Curtain"
+            }
+          ]
+        },
+        {
+          "id": "motion_parallax",
+          "label": "تأثير العمق عند التمرير / Scroll parallax",
+          "type": "boolean",
+          "format": "switch",
+          "required": false,
+          "value": true
+        },
+        {
+          "id": "motion_hover",
+          "label": "حركة التفاعل بالماوس / Hover interactions",
+          "type": "boolean",
+          "format": "switch",
+          "required": false,
+          "value": true
+        }
+      ]
+    },
+    {
+      "title": "شبكة المجموعات المميزة",
+      "icon": "sicon-layout-grid-rearrange",
+      "name": "categories-grid",
+      "key": "2b4c6e8a-0f1e-4d3c-9b8a-7e6f5d4c3b2a",
+      "image": "https://cdn.files.salla.network/other/720424048/db5bad15-a806-4d04-a9d4-8678033ae9b7-thumbnail.webp",
+      "fields": [
+        {
+          "id": "show_header",
+          "icon": "sicon-check-circle",
+          "type": "boolean",
+          "label": "إظهار الهيدر",
+          "format": "switch",
+          "required": false,
+          "value": true
+        },
+        {
+          "id": "section_title",
+          "icon": "sicon-format-text-alt",
+          "type": "string",
+          "label": "عنوان القسم",
+          "format": "text",
+          "required": false,
+          "value": "اكتشف التشكيلات المميزة",
+          "placeholder": "اكتشف التشكيلات المميزة",
+          "multilanguage": true
+        },
+        {
+          "id": "show_button",
+          "icon": "sicon-check-circle",
+          "type": "boolean",
+          "label": "إظهار الزر",
+          "format": "switch",
+          "required": false,
+          "value": true
+        },
+        {
+          "id": "button_text",
+          "icon": "sicon-format-text-alt",
+          "type": "string",
+          "label": "نص الزر",
+          "format": "text",
+          "required": false,
+          "value": "عرض كل المجموعات",
+          "multilanguage": true
+        },
+        {
+          "id": "button_url",
+          "icon": "sicon-link",
+          "type": "string",
+          "label": "رابط الزر",
+          "format": "url",
+          "required": false,
+          "value": "",
+          "placeholder": "https://..."
+        },
+        {
+          "id": "heading_color",
+          "icon": "sicon-color-palette",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "لون عنوان القسم",
+          "required": false,
+          "value": "#20201e"
+        },
+        {
+          "id": "card_title_color",
+          "icon": "sicon-color-palette",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "لون نصوص التصنيفات",
+          "required": false,
+          "value": "#ffffff"
+        },
+        {
+          "id": "button_bg_color",
+          "icon": "sicon-color-palette",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "لون خلفية الزر",
+          "required": false,
+          "value": "#20201e"
+        },
+        {
+          "id": "button_text_color",
+          "icon": "sicon-color-palette",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "لون نص الزر",
+          "required": false,
+          "value": "#f7f5f1"
+        },
+        {
+          "id": "section_bg_color",
+          "icon": "sicon-color-palette",
+          "type": "string",
+          "format": "color",
+          "inputType": "color",
+          "label": "لون خلفية القسم",
+          "required": false,
+          "value": "#ffffff"
+        },
+        {
+          "id": "row_height",
+          "icon": "sicon-calculator",
+          "type": "number",
+          "label": "ارتفاع الصفوف في الكمبيوتر (px)",
+          "format": "number",
+          "required": false,
+          "value": 160
+        },
+        {
+          "id": "desktop_row1_count",
+          "icon": "sicon-calculator",
+          "type": "number",
+          "label": "عدد بطاقات الصف الأول (كمبيوتر)",
+          "format": "number",
+          "required": false,
+          "value": 6
+        },
+        {
+          "id": "block_radius",
+          "icon": "sicon-calculator",
+          "type": "number",
+          "label": "انحناء الزوايا (px)",
+          "format": "number",
+          "required": false,
+          "value": 0
+        },
+        {
+          "id": "container_width",
+          "icon": "sicon-calculator",
+          "type": "number",
+          "label": "عرض الحاوية (%)",
+          "format": "slider",
+          "inputType": "range",
+          "required": false,
+          "minimum": 50,
+          "maximum": 100,
+          "step": 1,
+          "value": 100
+        },
+        {
+          "id": "mobile_columns",
+          "icon": "sicon-calculator",
+          "type": "number",
+          "label": "عدد الأعمدة في الجوال",
+          "format": "number",
+          "required": false,
+          "value": 3
+        },
+        {
+          "id": "mobile_layout",
+          "icon": "sicon-layout-grid",
+          "type": "items",
+          "source": "Manual",
+          "label": "طريقة العرض في الجوال",
+          "format": "dropdown-list",
+          "required": false,
+          "options": [
+            {
+              "label": "شبكة (Grid)",
+              "value": "grid",
+              "key": "grid"
+            },
+            {
+              "label": "سلايدر متحرك (Swiper Slider)",
+              "value": "slider",
+              "key": "slider"
+            }
+          ],
+          "selected": [
+            {
+              "label": "شبكة (Grid)",
+              "value": "grid",
+              "key": "grid"
+            }
+          ]
+        },
+        {
+          "id": "hide_on_mobile",
+          "icon": "sicon-iphone",
+          "type": "boolean",
+          "label": "إخفاء القسم في الجوال (Mobile)",
+          "format": "switch",
+          "required": false,
+          "value": false
+        },
+        {
+          "id": "items",
+          "type": "collection",
+          "format": "collection",
+          "required": true,
+          "minLength": 1,
+          "maxLength": 30,
+          "item_label": "التصنيفات",
+          "value": [
+            {
+              "card_type": false,
+              "title": "تيشيرتات",
+              "image": "https://cdn.files.salla.network/other/720424048/f984fa4c-9cfe-4d04-9972-09076b2aadc0-thumbnail.webp",
+              "source_url": "",
+              "flex_width": 1,
+              "mobile_flex_width": 1,
+              "hide_on_mobile": false,
+              "section_title": "تيشيرتات"
+            },
+            {
+              "card_type": false,
+              "title": "قمصان",
+              "image": "https://cdn.files.salla.network/other/720424048/1de5820a-8e35-4d42-8743-8bf79a61b0dc-thumbnail.webp",
+              "source_url": "",
+              "flex_width": 1,
+              "mobile_flex_width": 1,
+              "hide_on_mobile": false,
+              "section_title": "قمصان"
+            },
+            {
+              "card_type": false,
+              "title": "بناطيل",
+              "image": "https://cdn.files.salla.network/other/720424048/0a144b41-7f55-4159-b90d-e88000efc08a-thumbnail.webp",
+              "source_url": "",
+              "flex_width": 1,
+              "mobile_flex_width": 1,
+              "hide_on_mobile": false,
+              "section_title": "بناطيل"
+            },
+            {
+              "card_type": false,
+              "title": "جينس",
+              "image": "https://cdn.files.salla.network/other/720424048/65a759bb-01a6-42cd-9a5c-6de89585f277-thumbnail.webp",
+              "source_url": "",
+              "flex_width": 1,
+              "mobile_flex_width": 1,
+              "hide_on_mobile": false,
+              "section_title": "جينس"
+            },
+            {
+              "card_type": false,
+              "title": "فساتين",
+              "image": "https://cdn.files.salla.network/other/720424048/e954bb67-cdec-41c8-ac7c-f3bcbb6484fc-thumbnail.webp",
+              "source_url": "",
+              "flex_width": 1,
+              "mobile_flex_width": 1,
+              "hide_on_mobile": false,
+              "section_title": "فساتين"
+            },
+            {
+              "card_type": false,
+              "title": "جاكيتات ومعاطف",
+              "image": "https://cdn.files.salla.network/other/720424048/db5bad15-a806-4d04-a9d4-8678033ae9b7-thumbnail.webp",
+              "source_url": "",
+              "flex_width": 1,
+              "mobile_flex_width": 1,
+              "hide_on_mobile": false,
+              "section_title": "جاكيتات ومعاطف"
+            },
+            {
+              "card_type": false,
+              "title": "احذية",
+              "image": "https://cdn.files.salla.network/other/720424048/a4988ba7-0985-4bd2-bffd-54332227707d-thumbnail.webp",
+              "source_url": "",
+              "flex_width": 1,
+              "mobile_flex_width": 1,
+              "hide_on_mobile": false,
+              "section_title": "احذية"
+            },
+            {
+              "card_type": false,
+              "title": "ملابس كاجوال",
+              "image": "https://cdn.files.salla.network/other/720424048/061e2526-e4ce-4e74-9bf6-db462e1d6eb4-thumbnail.webp",
+              "source_url": "",
+              "flex_width": 1.2,
+              "mobile_flex_width": 1,
+              "hide_on_mobile": false,
+              "section_title": "ملابس كاجوال"
+            },
+            {
+              "card_type": true,
+              "title": "LOGO",
+              "image": "https://skytheme-demo.myshopify.com/cdn/shop/files/preview_images/e932152ebad14476a49d44387417b987.thumbnail.0000000000_1100x.jpg?v=1790236176",
+              "banner_video_url": "https://skytheme-demo.myshopify.com/cdn/shop/videos/c/vp/e932152ebad14476a49d44387417b987/e932152ebad14476a49d44387417b987.HD-1080p-4.8Mbps-95403904.mp4?v=0",
+              "source_url": "",
+              "flex_width": 1.4,
+              "mobile_flex_width": 1,
+              "hide_on_mobile": true,
+              "section_title": "LOGO"
+            },
+            {
+              "card_type": false,
+              "title": "اكسسوارات",
+              "image": "https://cdn.files.salla.network/other/720424048/71220a57-3313-4a18-b3c8-c602ee81a277-thumbnail.webp",
+              "source_url": "",
+              "flex_width": 1.4,
+              "mobile_flex_width": 1,
+              "hide_on_mobile": false,
+              "section_title": "اكسسوارات"
+            }
+          ],
+          "fields": [
+            {
+              "id": "card_type",
+              "icon": "sicon-check-circle",
+              "type": "boolean",
+              "label": "بانر نص/فيديو مفرغ (Banner / LOGO)",
+              "format": "checkbox",
+              "required": false,
+              "description": "تفعيل هذه البطاقة كبانر نص وفيديو مفرغ بدلاً من تصنيف عادي",
+              "value": false
+            },
+            {
+              "type": "string",
+              "icon": "sicon-format-text-alt",
+              "id": "title",
+              "required": true,
+              "format": "text",
+              "label": "العنوان / نص البانر المفرغ (LOGO)",
+              "multilanguage": true
+            },
+            {
+              "type": "string",
+              "icon": "sicon-image-landscape",
+              "id": "image",
+              "required": false,
+              "format": "image",
+              "label": "صورة التصنيف / صورة بديلة للفيديو",
+              "value": "https://cdn.files.salla.network/other/2070588102/9a786fc9-9711-4ac3-af68-e8c34fc00b14-original.png"
+            },
+            {
+              "id": "banner_video_url",
+              "icon": "sicon-video",
+              "type": "string",
+              "label": "رابط فيديو البانر (في حال كان نوع البطاقة بانر)",
+              "format": "url",
+              "required": false
+            },
+            {
+              "id": "source_url",
+              "icon": "sicon-shopping-bag",
+              "type": "items",
+              "label": "Multi Conditional Sources",
+              "format": "variable-list",
+              "required": false,
+              "source": "custom",
+              "selected": [
+                {
+                  "label": "Article",
+                  "key": "blog_articles",
+                  "value": "blog_articles"
+                }
+              ],
+              "sources": [
+                {
+                  "label": "Product",
+                  "key": "products",
+                  "value": "products"
+                },
+                {
+                  "label": "Category",
+                  "key": "categories",
+                  "value": "categories"
+                },
+                {
+                  "label": "Brand",
+                  "key": "brands",
+                  "value": "brands"
+                },
+                {
+                  "label": "Page",
+                  "key": "pages",
+                  "value": "pages"
+                },
+                {
+                  "label": "Article",
+                  "key": "blog_articles",
+                  "value": "blog_articles"
+                },
+                {
+                  "label": "Blog Category",
+                  "key": "blog_categories",
+                  "value": "blog_categories"
+                },
+                {
+                  "label": "Offer",
+                  "key": "offers_link",
+                  "value": "offers_link"
+                },
+                {
+                  "label": "Brand Link",
+                  "key": "brands_link",
+                  "value": "brands_link"
+                },
+                {
+                  "label": "Blog Link",
+                  "key": "blog_link",
+                  "value": "blog_link"
+                },
+                {
+                  "label": "Custom",
+                  "key": "custom",
+                  "value": "custom"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "icon": "sicon-calculator",
+              "id": "flex_width",
+              "required": false,
+              "format": "number",
+              "label": "العرض النسبي (كمبيوتر)",
+              "value": 1
+            },
+            {
+              "type": "number",
+              "icon": "sicon-calculator",
+              "id": "mobile_flex_width",
+              "required": false,
+              "format": "number",
+              "label": "العرض النسبي (جوال)",
+              "value": 1
+            },
+            {
+              "id": "hide_on_mobile",
+              "icon": "sicon-iphone",
+              "type": "boolean",
+              "format": "switch",
+              "label": "إخفاء البطاقة في الجوال",
+              "value": false
+            }
+          ],
+          "label": "قائمة التصنيفات والبانرات"
+        }
+      ]
+    },
+    {
+      "title": "تسوّق الإطلالة / Shop the Look",
+      "icon": "sicon-layout-grid",
+      "name": "shop-the-look",
+      "key": "96dc839d-aed3-4cb0-9bd5-3c607907f5ea",
+      "image": "https://cdn.files.salla.network/other/720424048/71220a57-3313-4a18-b3c8-c602ee81a277-thumbnail.webp",
+      "fields": [
+        {
+          "id": "heading",
+          "label": "عنوان القسم / Heading",
+          "required": false,
+          "description": "عنوان القسم لهذا القسم / Configure heading for this section.",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "placeholder": "عنوان القسم / Heading",
+          "value": "تفاصيل الإطلالة"
+        },
+        {
+          "id": "intro",
+          "label": "وصف القسم / Introduction",
+          "required": false,
+          "description": "وصف القسم لهذا القسم / Configure introduction for this section.",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "placeholder": "وصف القسم / Introduction",
+          "value": "اختاري قطعة من الصورة لاستكشاف تفاصيلها."
+        },
+        {
+          "id": "layout",
+          "label": "التخطيط / Composition",
+          "required": false,
+          "description": "التخطيط لهذا القسم / Configure composition for this section.",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "options": [
+            {
+              "value": "pins",
+              "key": "pins",
+              "label": "نقاط الصورة / Image pins"
+            },
+            {
+              "value": "index",
+              "key": "index",
+              "label": "فهرس القطع / Outfit index"
+            }
+          ],
+          "selected": [
+            {
+              "value": "pins",
+              "key": "pins",
+              "label": "نقاط الصورة / Image pins"
+            }
+          ]
+        },
+        {
+          "id": "image",
+          "label": "صورة الإطلالة / Outfit photograph",
+          "required": false,
+          "description": "صورة الإطلالة لهذا القسم / Configure outfit photograph for this section.",
+          "type": "string",
+          "format": "image",
+          "value": "https://cdn.files.salla.network/other/720424048/71220a57-3313-4a18-b3c8-c602ee81a277-thumbnail.webp"
+        },
+        {
+          "id": "alt",
+          "label": "وصف الإطلالة / Outfit description",
+          "required": false,
+          "description": "وصف الإطلالة لهذا القسم / Configure outfit description for this section.",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "placeholder": "وصف الإطلالة / Outfit description",
+          "value": "فستان مزهر مع حقيبة كتف"
+        },
+        {
+          "id": "initial",
+          "label": "العنصر الأول / Initially selected item",
+          "required": false,
+          "description": "العنصر الأول لهذا القسم / Configure initially selected item for this section.",
+          "type": "number",
+          "format": "number",
+          "value": 1,
+          "minimum": 1,
+          "maximum": 30
+        },
+        {
+          "id": "items",
+          "label": "قطع الإطلالة / Garments",
+          "required": false,
+          "description": "قطع الإطلالة لهذا القسم / Configure garments for this section.",
+          "type": "collection",
+          "format": "collection",
+          "minLength": 0,
+          "maxLength": 30,
+          "item_label": "قطع الإطلالة / Garments",
+          "fields": [
+            {
+              "id": "title",
+              "label": "اسم القطعة / Garment name",
+              "required": false,
+              "description": "اسم القطعة لهذا القسم / Configure garment name for this section.",
+              "type": "string",
+              "format": "text",
+              "multilanguage": true,
+              "placeholder": "اسم القطعة / Garment name",
+              "value": ""
+            },
+            {
+              "id": "note",
+              "label": "ملاحظة التنسيق / Styling note",
+              "required": false,
+              "description": "ملاحظة التنسيق لهذا القسم / Configure styling note for this section.",
+              "type": "string",
+              "format": "text",
+              "multilanguage": true,
+              "placeholder": "ملاحظة التنسيق / Styling note",
+              "value": ""
+            },
+            {
+              "id": "x",
+              "label": "من اليسار ٪ / From left (%)",
+              "required": false,
+              "description": "من اليسار ٪ لهذا القسم / Configure from left (%) for this section.",
+              "type": "number",
+              "format": "number",
+              "value": 50,
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "id": "y",
+              "label": "من الأعلى ٪ / From top (%)",
+              "required": false,
+              "description": "من الأعلى ٪ لهذا القسم / Configure from top (%) for this section.",
+              "type": "number",
+              "format": "number",
+              "value": 50,
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "id": "product",
+              "label": "المنتج / Product",
+              "required": false,
+              "description": "المنتج لهذا القسم / Configure product for this section.",
+              "type": "items",
+              "format": "dropdown-list",
+              "source": "products",
+              "multichoice": false,
+              "selected": []
+            }
+          ],
+          "value": [
+            {
+              "title": "الفستان",
+              "note": "طبعة زهرية بأكمام طويلة.",
+              "x": 50,
+              "y": 46
+            },
+            {
+              "title": "حقيبة الكتف",
+              "note": "حقيبة فاتحة تبرز ألوان الطبعة.",
+              "x": 71,
+              "y": 83
+            }
+          ]
+        },
+        {
+          "id": "surface",
+          "label": "لون الخلفية / Background colour",
+          "required": false,
+          "description": "لون الخلفية لهذا القسم / Configure background colour for this section.",
+          "type": "string",
+          "format": "color",
+          "value": "#f7f5f1"
+        },
+        {
+          "id": "ink",
+          "label": "لون النص / Text colour",
+          "required": false,
+          "description": "لون النص لهذا القسم / Configure text colour for this section.",
+          "type": "string",
+          "format": "color",
+          "value": "#20201e"
+        },
+        {
+          "id": "motion_enabled",
+          "label": "تفعيل الحركة / Enable animations",
+          "type": "boolean",
+          "format": "switch",
+          "required": false,
+          "value": true
+        },
+        {
+          "id": "motion_intensity",
+          "label": "شدة الحركة / Animation intensity",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "required": false,
+          "options": [
+            {
+              "value": "subtle",
+              "key": "subtle",
+              "label": "هادئة / Subtle"
+            },
+            {
+              "value": "balanced",
+              "key": "balanced",
+              "label": "متوازنة / Balanced"
+            },
+            {
+              "value": "expressive",
+              "key": "expressive",
+              "label": "معبّرة / Expressive"
+            }
+          ],
+          "selected": [
+            {
+              "value": "balanced",
+              "key": "balanced",
+              "label": "متوازنة / Balanced"
+            }
+          ]
+        },
+        {
+          "id": "motion_speed",
+          "label": "سرعة الحركة / Animation speed",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "required": false,
+          "options": [
+            {
+              "value": "slow",
+              "key": "slow",
+              "label": "بطيئة / Slow"
+            },
+            {
+              "value": "normal",
+              "key": "normal",
+              "label": "طبيعية / Normal"
+            },
+            {
+              "value": "crisp",
+              "key": "crisp",
+              "label": "سريعة / Crisp"
+            }
+          ],
+          "selected": [
+            {
+              "value": "normal",
+              "key": "normal",
+              "label": "طبيعية / Normal"
+            }
+          ]
+        },
+        {
+          "id": "motion_style",
+          "label": "أسلوب الدخول / Entrance style",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "required": false,
+          "options": [
+            {
+              "value": "editorial",
+              "key": "editorial",
+              "label": "تحريري / Editorial"
+            },
+            {
+              "value": "architectural",
+              "key": "architectural",
+              "label": "معماري / Architectural"
+            },
+            {
+              "value": "fluid",
+              "key": "fluid",
+              "label": "انسيابي / Fluid"
+            }
+          ],
+          "selected": [
+            {
+              "value": "editorial",
+              "key": "editorial",
+              "label": "تحريري / Editorial"
+            }
+          ]
+        },
+        {
+          "id": "image_reveal",
+          "label": "ظهور الصورة / Image reveal",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "required": false,
+          "options": [
+            {
+              "value": "curtain",
+              "key": "curtain",
+              "label": "ستارة / Curtain"
+            },
+            {
+              "value": "iris",
+              "key": "iris",
+              "label": "إطار / Iris"
+            },
+            {
+              "value": "scale",
+              "key": "scale",
+              "label": "تكبير ناعم / Soft scale"
+            },
+            {
+              "value": "none",
+              "key": "none",
+              "label": "بدون / None"
+            }
+          ],
+          "selected": [
+            {
+              "value": "iris",
+              "key": "iris",
+              "label": "إطار / Iris"
+            }
+          ]
+        },
+        {
+          "id": "motion_parallax",
+          "label": "تأثير العمق عند التمرير / Scroll parallax",
+          "type": "boolean",
+          "format": "switch",
+          "required": false,
+          "value": true
+        },
+        {
+          "id": "motion_hover",
+          "label": "حركة التفاعل بالماوس / Hover interactions",
+          "type": "boolean",
+          "format": "switch",
+          "required": false,
+          "value": true
+        }
+      ]
+    },
+    {
+      "title": "القطعة بالحركة / In Motion",
+      "icon": "sicon-layout-grid",
+      "name": "in-motion",
+      "key": "6e021c78-0b25-4720-8fca-52e7b1b1c137",
+      "image": "https://cdn.files.salla.network/other/720424048/06df141e-4b1f-4404-b67d-55030a6b6072-thumbnail.webp",
+      "fields": [
+        {
+          "id": "heading",
+          "label": "عنوان القسم / Heading",
+          "required": false,
+          "description": "عنوان القسم لهذا القسم / Configure heading for this section.",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "placeholder": "عنوان القسم / Heading",
+          "value": "دفتر الحركة"
+        },
+        {
+          "id": "intro",
+          "label": "وصف القسم / Introduction",
+          "required": false,
+          "description": "وصف القسم لهذا القسم / Configure introduction for this section.",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "placeholder": "وصف القسم / Introduction",
+          "value": "لقطات من الإطلالة، وتفاصيل تستحق التوقف."
+        },
+        {
+          "id": "layout",
+          "label": "التخطيط / Composition",
+          "required": false,
+          "description": "التخطيط لهذا القسم / Configure composition for this section.",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "options": [
+            {
+              "value": "featured",
+              "key": "featured",
+              "label": "فيلم وفهرس / Feature and index"
+            },
+            {
+              "value": "gallery",
+              "key": "gallery",
+              "label": "معرض الأفلام / Film gallery"
+            }
+          ],
+          "selected": [
+            {
+              "value": "featured",
+              "key": "featured",
+              "label": "فيلم وفهرس / Feature and index"
+            }
+          ]
+        },
+        {
+          "id": "muted",
+          "label": "بدء الفيديو بدون صوت / Start video muted",
+          "required": false,
+          "description": "بدء الفيديو بدون صوت لهذا القسم / Configure start video muted for this section.",
+          "type": "boolean",
+          "format": "switch",
+          "value": true
+        },
+        {
+          "id": "products",
+          "label": "عرض المنتجات المرتبطة / Show related products",
+          "required": false,
+          "description": "عرض المنتجات المرتبطة لهذا القسم / Configure show related products for this section.",
+          "type": "boolean",
+          "format": "switch",
+          "value": true
+        },
+        {
+          "id": "desktop",
+          "label": "عدد الشرائح على الحاسوب / Desktop slides",
+          "required": false,
+          "description": "عدد الشرائح على الحاسوب لهذا القسم / Configure desktop slides for this section.",
+          "type": "number",
+          "format": "number",
+          "value": 2,
+          "minimum": 1,
+          "maximum": 4,
+          "conditions": [
+            {
+              "id": "layout",
+              "operation": "=",
+              "value": "gallery"
+            }
+          ]
+        },
+        {
+          "id": "gap",
+          "label": "الفاصل بين الشرائح / Slide gap",
+          "required": false,
+          "description": "الفاصل بين الشرائح لهذا القسم / Configure slide gap for this section.",
+          "type": "number",
+          "format": "number",
+          "value": 16,
+          "minimum": 0,
+          "maximum": 48,
+          "conditions": [
+            {
+              "id": "layout",
+              "operation": "=",
+              "value": "gallery"
+            }
+          ]
+        },
+        {
+          "id": "arrows",
+          "label": "أزرار التنقل / Navigation arrows",
+          "required": false,
+          "description": "أزرار التنقل لهذا القسم / Configure navigation arrows for this section.",
+          "type": "boolean",
+          "format": "switch",
+          "value": true,
+          "conditions": [
+            {
+              "id": "layout",
+              "operation": "=",
+              "value": "gallery"
+            }
+          ]
+        },
+        {
+          "id": "pagination",
+          "label": "ترقيم الصفحات / Pagination",
+          "required": false,
+          "description": "ترقيم الصفحات لهذا القسم / Configure pagination for this section.",
+          "type": "boolean",
+          "format": "switch",
+          "value": true,
+          "conditions": [
+            {
+              "id": "layout",
+              "operation": "=",
+              "value": "gallery"
+            }
+          ]
+        },
+        {
+          "id": "items",
+          "label": "المشاهد / Stories",
+          "required": false,
+          "description": "المشاهد لهذا القسم / Configure stories for this section.",
+          "type": "collection",
+          "format": "collection",
+          "minLength": 0,
+          "maxLength": 30,
+          "item_label": "المشاهد / Stories",
+          "fields": [
+            {
+              "id": "title",
+              "label": "عنوان المشهد / Story title",
+              "required": false,
+              "description": "عنوان المشهد لهذا القسم / Configure story title for this section.",
+              "type": "string",
+              "format": "text",
+              "multilanguage": true,
+              "placeholder": "عنوان المشهد / Story title",
+              "value": ""
+            },
+            {
+              "id": "note",
+              "label": "تعليق المشهد / Story caption",
+              "required": false,
+              "description": "تعليق المشهد لهذا القسم / Configure story caption for this section.",
+              "type": "string",
+              "format": "text",
+              "multilanguage": true,
+              "placeholder": "تعليق المشهد / Story caption",
+              "value": ""
+            },
+            {
+              "id": "poster",
+              "label": "غلاف المشهد / Poster",
+              "required": false,
+              "description": "غلاف المشهد لهذا القسم / Configure poster for this section.",
+              "type": "string",
+              "format": "image",
+              "value": ""
+            },
+            {
+              "id": "clip",
+              "label": "رابط الفيديو / Video URL",
+              "required": false,
+              "description": "رابط الفيديو لهذا القسم / Configure video url for this section.",
+              "type": "string",
+              "format": "url",
+              "value": ""
+            },
+            {
+              "id": "captions",
+              "label": "ملف الترجمة WebVTT / Caption track URL",
+              "required": false,
+              "description": "ملف الترجمة WebVTT لهذا القسم / Configure caption track url for this section.",
+              "type": "string",
+              "format": "url",
+              "value": ""
+            },
+            {
+              "id": "product",
+              "label": "المنتج / Product",
+              "required": false,
+              "description": "المنتج لهذا القسم / Configure product for this section.",
+              "type": "items",
+              "format": "dropdown-list",
+              "source": "products",
+              "multichoice": false,
+              "selected": []
+            }
+          ],
+          "value": [
+            {
+              "title": "الإطلالة أثناء الحركة",
+              "note": "شاهدي الفيلم القصير.",
+              "poster": "https://skytheme-demo.myshopify.com/cdn/shop/files/preview_images/e932152ebad14476a49d44387417b987.thumbnail.0000000000_1100x.jpg?v=1790236176",
+              "clip": "https://skytheme-demo.myshopify.com/cdn/shop/videos/c/vp/e932152ebad14476a49d44387417b987/e932152ebad14476a49d44387417b987.HD-1080p-4.8Mbps-95403904.mp4?v=0"
+            },
+            {
+              "title": "في ضوء النهار",
+              "note": "لقطة ثابتة في الضوء الطبيعي.",
+              "poster": "https://cdn.files.salla.network/other/720424048/06df141e-4b1f-4404-b67d-55030a6b6072-thumbnail.webp"
+            },
+            {
+              "title": "بين الخطوات",
+              "note": "لقطة قريبة من الحافة والحذاء.",
+              "poster": "https://cdn.files.salla.network/other/720424048/a4988ba7-0985-4bd2-bffd-54332227707d-thumbnail.webp"
+            }
+          ]
+        },
+        {
+          "id": "surface",
+          "label": "لون الخلفية / Background colour",
+          "required": false,
+          "description": "لون الخلفية لهذا القسم / Configure background colour for this section.",
+          "type": "string",
+          "format": "color",
+          "value": "#171614"
+        },
+        {
+          "id": "ink",
+          "label": "لون النص / Text colour",
+          "required": false,
+          "description": "لون النص لهذا القسم / Configure text colour for this section.",
+          "type": "string",
+          "format": "color",
+          "value": "#f7f5f1"
+        },
+        {
+          "id": "motion_enabled",
+          "label": "تفعيل الحركة / Enable animations",
+          "type": "boolean",
+          "format": "switch",
+          "required": false,
+          "value": true
+        },
+        {
+          "id": "motion_intensity",
+          "label": "شدة الحركة / Animation intensity",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "required": false,
+          "options": [
+            {
+              "value": "subtle",
+              "key": "subtle",
+              "label": "هادئة / Subtle"
+            },
+            {
+              "value": "balanced",
+              "key": "balanced",
+              "label": "متوازنة / Balanced"
+            },
+            {
+              "value": "expressive",
+              "key": "expressive",
+              "label": "معبّرة / Expressive"
+            }
+          ],
+          "selected": [
+            {
+              "value": "balanced",
+              "key": "balanced",
+              "label": "متوازنة / Balanced"
+            }
+          ]
+        },
+        {
+          "id": "motion_speed",
+          "label": "سرعة الحركة / Animation speed",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "required": false,
+          "options": [
+            {
+              "value": "slow",
+              "key": "slow",
+              "label": "بطيئة / Slow"
+            },
+            {
+              "value": "normal",
+              "key": "normal",
+              "label": "طبيعية / Normal"
+            },
+            {
+              "value": "crisp",
+              "key": "crisp",
+              "label": "سريعة / Crisp"
+            }
+          ],
+          "selected": [
+            {
+              "value": "normal",
+              "key": "normal",
+              "label": "طبيعية / Normal"
+            }
+          ]
+        },
+        {
+          "id": "motion_style",
+          "label": "أسلوب الدخول / Entrance style",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "required": false,
+          "options": [
+            {
+              "value": "editorial",
+              "key": "editorial",
+              "label": "تحريري / Editorial"
+            },
+            {
+              "value": "architectural",
+              "key": "architectural",
+              "label": "معماري / Architectural"
+            },
+            {
+              "value": "fluid",
+              "key": "fluid",
+              "label": "انسيابي / Fluid"
+            }
+          ],
+          "selected": [
+            {
+              "value": "architectural",
+              "key": "architectural",
+              "label": "معماري / Architectural"
+            }
+          ]
+        },
+        {
+          "id": "image_reveal",
+          "label": "ظهور الصورة / Image reveal",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "required": false,
+          "options": [
+            {
+              "value": "curtain",
+              "key": "curtain",
+              "label": "ستارة / Curtain"
+            },
+            {
+              "value": "iris",
+              "key": "iris",
+              "label": "إطار / Iris"
+            },
+            {
+              "value": "scale",
+              "key": "scale",
+              "label": "تكبير ناعم / Soft scale"
+            },
+            {
+              "value": "none",
+              "key": "none",
+              "label": "بدون / None"
+            }
+          ],
+          "selected": [
+            {
+              "value": "scale",
+              "key": "scale",
+              "label": "تكبير ناعم / Soft scale"
+            }
+          ]
+        },
+        {
+          "id": "motion_parallax",
+          "label": "تأثير العمق عند التمرير / Scroll parallax",
+          "type": "boolean",
+          "format": "switch",
+          "required": false,
+          "value": true
+        },
+        {
+          "id": "motion_hover",
+          "label": "حركة التفاعل بالماوس / Hover interactions",
+          "type": "boolean",
+          "format": "switch",
+          "required": false,
+          "value": true
+        }
+      ]
+    },
+    {
+      "title": "اختاري حسب المناسبة / Dress for the Occasion",
+      "icon": "sicon-layout-grid",
+      "name": "occasion-edit",
+      "key": "2ab88706-bd73-497f-a03d-7ab45d9069d6",
+      "image": "https://cdn.files.salla.network/other/720424048/1a315344-e48b-48ba-8a2c-c6aee3c132d2-thumbnail.webp",
+      "fields": [
+        {
+          "id": "heading",
+          "label": "عنوان القسم / Heading",
+          "required": false,
+          "description": "عنوان القسم لهذا القسم / Configure heading for this section.",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "placeholder": "عنوان القسم / Heading",
+          "value": "خزانة لكل مناسبة"
+        },
+        {
+          "id": "intro",
+          "label": "وصف القسم / Introduction",
+          "required": false,
+          "description": "وصف القسم لهذا القسم / Configure introduction for this section.",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "placeholder": "وصف القسم / Introduction",
+          "value": "ابدئي بالمناسبة واكتشفي القطع المختارة لها."
+        },
+        {
+          "id": "layout",
+          "label": "التخطيط / Composition",
+          "required": false,
+          "description": "التخطيط لهذا القسم / Configure composition for this section.",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "options": [
+            {
+              "value": "index",
+              "key": "index",
+              "label": "دليل المناسبات / Occasion index"
+            },
+            {
+              "value": "disclosure",
+              "key": "disclosure",
+              "label": "قائمة قابلة للفتح / Expandable edits"
+            }
+          ],
+          "selected": [
+            {
+              "value": "index",
+              "key": "index",
+              "label": "دليل المناسبات / Occasion index"
+            }
+          ]
+        },
+        {
+          "id": "initial",
+          "label": "العنصر الأول / Initially selected item",
+          "required": false,
+          "description": "العنصر الأول لهذا القسم / Configure initially selected item for this section.",
+          "type": "number",
+          "format": "number",
+          "value": 1,
+          "minimum": 1,
+          "maximum": 30
+        },
+        {
+          "id": "limit",
+          "label": "حد المنتجات / Product limit",
+          "required": false,
+          "description": "حد المنتجات لهذا القسم / Configure product limit for this section.",
+          "type": "number",
+          "format": "number",
+          "value": 4,
+          "minimum": 1,
+          "maximum": 12
+        },
+        {
+          "id": "items",
+          "label": "اختيارات المناسبات / Occasion edits",
+          "required": false,
+          "description": "اختيارات المناسبات لهذا القسم / Configure occasion edits for this section.",
+          "type": "collection",
+          "format": "collection",
+          "minLength": 0,
+          "maxLength": 30,
+          "item_label": "اختيارات المناسبات / Occasion edits",
+          "fields": [
+            {
+              "id": "title",
+              "label": "المناسبة / Occasion",
+              "required": false,
+              "description": "المناسبة لهذا القسم / Configure occasion for this section.",
+              "type": "string",
+              "format": "text",
+              "multilanguage": true,
+              "placeholder": "المناسبة / Occasion",
+              "value": ""
+            },
+            {
+              "id": "note",
+              "label": "وصف الاختيارات / Edit description",
+              "required": false,
+              "description": "وصف الاختيارات لهذا القسم / Configure edit description for this section.",
+              "type": "string",
+              "format": "text",
+              "multilanguage": true,
+              "placeholder": "وصف الاختيارات / Edit description",
+              "value": ""
+            },
+            {
+              "id": "image",
+              "label": "صورة المناسبة / Occasion image",
+              "required": false,
+              "description": "صورة المناسبة لهذا القسم / Configure occasion image for this section.",
+              "type": "string",
+              "format": "image",
+              "value": ""
+            },
+            {
+              "id": "alt",
+              "label": "وصف الصورة / Image description",
+              "required": false,
+              "description": "وصف الصورة لهذا القسم / Configure image description for this section.",
+              "type": "string",
+              "format": "text",
+              "multilanguage": true,
+              "placeholder": "وصف الصورة / Image description",
+              "value": ""
+            },
+            {
+              "id": "product_source",
+              "label": "مصدر المنتجات / Product source",
+              "required": false,
+              "description": "مصدر المنتجات لهذا القسم / Configure product source for this section.",
+              "type": "items",
+              "source": "Manual",
+              "format": "dropdown-list",
+              "options": [
+                {
+                  "value": "latest",
+                  "key": "latest",
+                  "label": "الأحدث / Latest"
+                },
+                {
+                  "value": "offers",
+                  "key": "offers",
+                  "label": "العروض / Offers"
+                },
+                {
+                  "value": "selected",
+                  "key": "selected",
+                  "label": "قطع مختارة / Selected products"
+                },
+                {
+                  "value": "categories",
+                  "key": "categories",
+                  "label": "تصنيف / Category"
+                }
+              ],
+              "selected": [
+                {
+                  "value": "latest",
+                  "key": "latest",
+                  "label": "الأحدث / Latest"
+                }
+              ]
+            },
+            {
+              "id": "product",
+              "label": "المنتج / Product",
+              "required": false,
+              "description": "المنتج لهذا القسم / Configure product for this section.",
+              "type": "items",
+              "format": "dropdown-list",
+              "source": "products",
+              "multichoice": true,
+              "selected": [],
+              "conditions": [
+                {
+                  "id": "product_source",
+                  "operation": "=",
+                  "value": "selected"
+                }
+              ]
+            },
+            {
+              "id": "category",
+              "label": "التصنيف / Category",
+              "required": false,
+              "description": "التصنيف لهذا القسم / Configure category for this section.",
+              "type": "items",
+              "format": "dropdown-list",
+              "source": "categories",
+              "multichoice": false,
+              "selected": [],
+              "conditions": [
+                {
+                  "id": "product_source",
+                  "operation": "=",
+                  "value": "categories"
+                }
+              ]
+            },
+            {
+              "id": "link",
+              "label": "رابط الوجهة / Destination URL",
+              "required": false,
+              "description": "رابط الوجهة لهذا القسم / Configure destination url for this section.",
+              "type": "string",
+              "format": "url",
+              "value": ""
+            },
+            {
+              "id": "cta",
+              "label": "نص الرابط / Link label",
+              "required": false,
+              "description": "نص الرابط لهذا القسم / Configure link label for this section.",
+              "type": "string",
+              "format": "text",
+              "multilanguage": true,
+              "placeholder": "نص الرابط / Link label",
+              "value": "اكتشفي المجموعة"
+            }
+          ],
+          "value": [
+            {
+              "title": "يوم العمل",
+              "note": "إطلالة العمل من أحدث القطع في المتجر.",
+              "source": "latest",
+              "image": "https://cdn.files.salla.network/other/720424048/1a315344-e48b-48ba-8a2c-c6aee3c132d2-thumbnail.webp",
+              "alt": "معطف بلون محايد"
+            },
+            {
+              "title": "نهاية الأسبوع",
+              "note": "ابدئي تنسيق عطلة الأسبوع من قطع العروض.",
+              "source": "offers",
+              "image": "https://cdn.files.salla.network/other/720424048/06df141e-4b1f-4404-b67d-55030a6b6072-thumbnail.webp",
+              "alt": "إطلالة نهارية بقميص أبيض"
+            }
+          ]
+        },
+        {
+          "id": "surface",
+          "label": "لون الخلفية / Background colour",
+          "required": false,
+          "description": "لون الخلفية لهذا القسم / Configure background colour for this section.",
+          "type": "string",
+          "format": "color",
+          "value": "#ffffff"
+        },
+        {
+          "id": "ink",
+          "label": "لون النص / Text colour",
+          "required": false,
+          "description": "لون النص لهذا القسم / Configure text colour for this section.",
+          "type": "string",
+          "format": "color",
+          "value": "#20201e"
+        },
+        {
+          "id": "motion_enabled",
+          "label": "تفعيل الحركة / Enable animations",
+          "type": "boolean",
+          "format": "switch",
+          "required": false,
+          "value": true
+        },
+        {
+          "id": "motion_intensity",
+          "label": "شدة الحركة / Animation intensity",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "required": false,
+          "options": [
+            {
+              "value": "subtle",
+              "key": "subtle",
+              "label": "هادئة / Subtle"
+            },
+            {
+              "value": "balanced",
+              "key": "balanced",
+              "label": "متوازنة / Balanced"
+            },
+            {
+              "value": "expressive",
+              "key": "expressive",
+              "label": "معبّرة / Expressive"
+            }
+          ],
+          "selected": [
+            {
+              "value": "balanced",
+              "key": "balanced",
+              "label": "متوازنة / Balanced"
+            }
+          ]
+        },
+        {
+          "id": "motion_speed",
+          "label": "سرعة الحركة / Animation speed",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "required": false,
+          "options": [
+            {
+              "value": "slow",
+              "key": "slow",
+              "label": "بطيئة / Slow"
+            },
+            {
+              "value": "normal",
+              "key": "normal",
+              "label": "طبيعية / Normal"
+            },
+            {
+              "value": "crisp",
+              "key": "crisp",
+              "label": "سريعة / Crisp"
+            }
+          ],
+          "selected": [
+            {
+              "value": "normal",
+              "key": "normal",
+              "label": "طبيعية / Normal"
+            }
+          ]
+        },
+        {
+          "id": "motion_style",
+          "label": "أسلوب الدخول / Entrance style",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "required": false,
+          "options": [
+            {
+              "value": "editorial",
+              "key": "editorial",
+              "label": "تحريري / Editorial"
+            },
+            {
+              "value": "architectural",
+              "key": "architectural",
+              "label": "معماري / Architectural"
+            },
+            {
+              "value": "fluid",
+              "key": "fluid",
+              "label": "انسيابي / Fluid"
+            }
+          ],
+          "selected": [
+            {
+              "value": "editorial",
+              "key": "editorial",
+              "label": "تحريري / Editorial"
+            }
+          ]
+        },
+        {
+          "id": "image_reveal",
+          "label": "ظهور الصورة / Image reveal",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "required": false,
+          "options": [
+            {
+              "value": "curtain",
+              "key": "curtain",
+              "label": "ستارة / Curtain"
+            },
+            {
+              "value": "iris",
+              "key": "iris",
+              "label": "إطار / Iris"
+            },
+            {
+              "value": "scale",
+              "key": "scale",
+              "label": "تكبير ناعم / Soft scale"
+            },
+            {
+              "value": "none",
+              "key": "none",
+              "label": "بدون / None"
+            }
+          ],
+          "selected": [
+            {
+              "value": "curtain",
+              "key": "curtain",
+              "label": "ستارة / Curtain"
+            }
+          ]
+        },
+        {
+          "id": "motion_parallax",
+          "label": "تأثير العمق عند التمرير / Scroll parallax",
+          "type": "boolean",
+          "format": "switch",
+          "required": false,
+          "value": true
+        },
+        {
+          "id": "motion_hover",
+          "label": "حركة التفاعل بالماوس / Hover interactions",
+          "type": "boolean",
+          "format": "switch",
+          "required": false,
+          "value": true
+        }
+      ]
+    },
+    {
+      "title": "حكاية الخامة / Material Notes",
+      "icon": "sicon-layout-grid",
+      "name": "material-notes",
+      "key": "29e8fd9a-ae1b-42f4-b3e3-d4d986432466",
+      "image": "https://cdn.files.salla.network/other/720424048/a4988ba7-0985-4bd2-bffd-54332227707d-thumbnail.webp",
+      "fields": [
+        {
+          "id": "heading",
+          "label": "عنوان القسم / Heading",
+          "required": false,
+          "description": "عنوان القسم لهذا القسم / Configure heading for this section.",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "placeholder": "عنوان القسم / Heading",
+          "value": "دفتر الدنيم"
+        },
+        {
+          "id": "intro",
+          "label": "وصف القسم / Introduction",
+          "required": false,
+          "description": "وصف القسم لهذا القسم / Configure introduction for this section.",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "placeholder": "وصف القسم / Introduction",
+          "value": "نظرة قريبة إلى النسيج والحافة وأثر الاستخدام."
+        },
+        {
+          "id": "layout",
+          "label": "التخطيط / Composition",
+          "required": false,
+          "description": "التخطيط لهذا القسم / Configure composition for this section.",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "options": [
+            {
+              "value": "ledger",
+              "key": "ledger",
+              "label": "سجل الخامة / Material ledger"
+            },
+            {
+              "value": "chapters",
+              "key": "chapters",
+              "label": "فصول مصورة / Illustrated chapters"
+            }
+          ],
+          "selected": [
+            {
+              "value": "chapters",
+              "key": "chapters",
+              "label": "فصول مصورة / Illustrated chapters"
+            }
+          ]
+        },
+        {
+          "id": "image",
+          "label": "الصورة الافتتاحية / Opening image",
+          "required": false,
+          "description": "الصورة الافتتاحية لهذا القسم / Configure opening image for this section.",
+          "type": "string",
+          "format": "image",
+          "value": "https://cdn.files.salla.network/other/720424048/a4988ba7-0985-4bd2-bffd-54332227707d-thumbnail.webp"
+        },
+        {
+          "id": "alt",
+          "label": "وصف الصورة / Opening image description",
+          "required": false,
+          "description": "وصف الصورة لهذا القسم / Configure opening image description for this section.",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "placeholder": "وصف الصورة / Opening image description",
+          "value": "حواف الدنيم مع أحذية بيضاء"
+        },
+        {
+          "id": "care",
+          "label": "عرض ملاحظات العناية / Show care notes",
+          "required": false,
+          "description": "عرض ملاحظات العناية لهذا القسم / Configure show care notes for this section.",
+          "type": "boolean",
+          "format": "switch",
+          "value": true
+        },
+        {
+          "id": "initial",
+          "label": "العنصر الأول / Initially selected item",
+          "required": false,
+          "description": "العنصر الأول لهذا القسم / Configure initially selected item for this section.",
+          "type": "number",
+          "format": "number",
+          "value": 1,
+          "minimum": 1,
+          "maximum": 30
+        },
+        {
+          "id": "items",
+          "label": "فصول الخامة / Material chapters",
+          "required": false,
+          "description": "فصول الخامة لهذا القسم / Configure material chapters for this section.",
+          "type": "collection",
+          "format": "collection",
+          "minLength": 0,
+          "maxLength": 30,
+          "item_label": "فصول الخامة / Material chapters",
+          "fields": [
+            {
+              "id": "title",
+              "label": "عنوان الفصل / Chapter title",
+              "required": false,
+              "description": "عنوان الفصل لهذا القسم / Configure chapter title for this section.",
+              "type": "string",
+              "format": "text",
+              "multilanguage": true,
+              "placeholder": "عنوان الفصل / Chapter title",
+              "value": ""
+            },
+            {
+              "id": "note",
+              "label": "النص / Chapter text",
+              "required": false,
+              "description": "النص لهذا القسم / Configure chapter text for this section.",
+              "type": "string",
+              "format": "text",
+              "multilanguage": true,
+              "placeholder": "النص / Chapter text",
+              "value": ""
+            },
+            {
+              "id": "care_note",
+              "label": "العناية / Care instruction",
+              "required": false,
+              "description": "العناية لهذا القسم / Configure care instruction for this section.",
+              "type": "string",
+              "format": "text",
+              "multilanguage": true,
+              "placeholder": "العناية / Care instruction",
+              "value": ""
+            },
+            {
+              "id": "detail",
+              "label": "صورة الفصل / Chapter image",
+              "required": false,
+              "description": "صورة الفصل لهذا القسم / Configure chapter image for this section.",
+              "type": "string",
+              "format": "image",
+              "value": ""
+            },
+            {
+              "id": "caption",
+              "label": "وصف صورة الفصل / Chapter image caption",
+              "required": false,
+              "description": "وصف صورة الفصل لهذا القسم / Configure chapter image caption for this section.",
+              "type": "string",
+              "format": "text",
+              "multilanguage": true,
+              "placeholder": "وصف صورة الفصل / Chapter image caption",
+              "value": ""
+            }
+          ],
+          "value": [
+            {
+              "title": "عند الحافة",
+              "note": "تكشف الحافة الخام عن خيوط النسيج المتقاطعة.",
+              "care_note": "راجعي تعليمات الغسل على الملصق الداخلي.",
+              "detail": "https://cdn.files.salla.network/other/720424048/a4988ba7-0985-4bd2-bffd-54332227707d-thumbnail.webp",
+              "caption": "تفاصيل حافة الدنيم"
+            },
+            {
+              "title": "مع الحركة",
+              "note": "تظهر طيّات القماش عند الركبة بوضوح أثناء الجلوس.",
+              "care_note": "اتّبعي إرشادات التجفيف الخاصة بالقطعة.",
+              "detail": "https://cdn.files.salla.network/other/720424048/65a759bb-01a6-42cd-9a5c-6de89585f277-thumbnail.webp",
+              "caption": "ثنيات الدنيم أثناء الجلوس"
+            }
+          ]
+        },
+        {
+          "id": "link",
+          "label": "رابط الوجهة / Destination URL",
+          "required": false,
+          "description": "رابط الوجهة لهذا القسم / Configure destination url for this section.",
+          "type": "string",
+          "format": "url",
+          "value": ""
+        },
+        {
+          "id": "cta",
+          "label": "نص الرابط / Link label",
+          "required": false,
+          "description": "نص الرابط لهذا القسم / Configure link label for this section.",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "placeholder": "نص الرابط / Link label",
+          "value": "اكتشفي المجموعة"
+        },
+        {
+          "id": "surface",
+          "label": "لون الخلفية / Background colour",
+          "required": false,
+          "description": "لون الخلفية لهذا القسم / Configure background colour for this section.",
+          "type": "string",
+          "format": "color",
+          "value": "#f7f5f1"
+        },
+        {
+          "id": "ink",
+          "label": "لون النص / Text colour",
+          "required": false,
+          "description": "لون النص لهذا القسم / Configure text colour for this section.",
+          "type": "string",
+          "format": "color",
+          "value": "#20201e"
+        },
+        {
+          "id": "motion_enabled",
+          "label": "تفعيل الحركة / Enable animations",
+          "type": "boolean",
+          "format": "switch",
+          "required": false,
+          "value": true
+        },
+        {
+          "id": "motion_intensity",
+          "label": "شدة الحركة / Animation intensity",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "required": false,
+          "options": [
+            {
+              "value": "subtle",
+              "key": "subtle",
+              "label": "هادئة / Subtle"
+            },
+            {
+              "value": "balanced",
+              "key": "balanced",
+              "label": "متوازنة / Balanced"
+            },
+            {
+              "value": "expressive",
+              "key": "expressive",
+              "label": "معبّرة / Expressive"
+            }
+          ],
+          "selected": [
+            {
+              "value": "balanced",
+              "key": "balanced",
+              "label": "متوازنة / Balanced"
+            }
+          ]
+        },
+        {
+          "id": "motion_speed",
+          "label": "سرعة الحركة / Animation speed",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "required": false,
+          "options": [
+            {
+              "value": "slow",
+              "key": "slow",
+              "label": "بطيئة / Slow"
+            },
+            {
+              "value": "normal",
+              "key": "normal",
+              "label": "طبيعية / Normal"
+            },
+            {
+              "value": "crisp",
+              "key": "crisp",
+              "label": "سريعة / Crisp"
+            }
+          ],
+          "selected": [
+            {
+              "value": "normal",
+              "key": "normal",
+              "label": "طبيعية / Normal"
+            }
+          ]
+        },
+        {
+          "id": "motion_style",
+          "label": "أسلوب الدخول / Entrance style",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "required": false,
+          "options": [
+            {
+              "value": "editorial",
+              "key": "editorial",
+              "label": "تحريري / Editorial"
+            },
+            {
+              "value": "architectural",
+              "key": "architectural",
+              "label": "معماري / Architectural"
+            },
+            {
+              "value": "fluid",
+              "key": "fluid",
+              "label": "انسيابي / Fluid"
+            }
+          ],
+          "selected": [
+            {
+              "value": "fluid",
+              "key": "fluid",
+              "label": "انسيابي / Fluid"
+            }
+          ]
+        },
+        {
+          "id": "image_reveal",
+          "label": "ظهور الصورة / Image reveal",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "required": false,
+          "options": [
+            {
+              "value": "curtain",
+              "key": "curtain",
+              "label": "ستارة / Curtain"
+            },
+            {
+              "value": "iris",
+              "key": "iris",
+              "label": "إطار / Iris"
+            },
+            {
+              "value": "scale",
+              "key": "scale",
+              "label": "تكبير ناعم / Soft scale"
+            },
+            {
+              "value": "none",
+              "key": "none",
+              "label": "بدون / None"
+            }
+          ],
+          "selected": [
+            {
+              "value": "curtain",
+              "key": "curtain",
+              "label": "ستارة / Curtain"
+            }
+          ]
+        },
+        {
+          "id": "motion_parallax",
+          "label": "تأثير العمق عند التمرير / Scroll parallax",
+          "type": "boolean",
+          "format": "switch",
+          "required": false,
+          "value": true
+        },
+        {
+          "id": "motion_hover",
+          "label": "حركة التفاعل بالماوس / Hover interactions",
+          "type": "boolean",
+          "format": "switch",
+          "required": false,
+          "value": true
+        }
+      ]
+    },
+    {
+      "title": "دليل القصّة والمقاس / Fit & Measure",
+      "icon": "sicon-layout-grid",
+      "name": "fit-and-measure",
+      "key": "123af246-5287-47ad-9fa0-ef90afa9c225",
+      "image": "https://cdn.files.salla.network/other/720424048/06df141e-4b1f-4404-b67d-55030a6b6072-thumbnail.webp",
+      "fields": [
+        {
+          "id": "heading",
+          "label": "عنوان القسم / Heading",
+          "required": false,
+          "description": "عنوان القسم لهذا القسم / Configure heading for this section.",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "placeholder": "عنوان القسم / Heading",
+          "value": "دليل قياسات القميص"
+        },
+        {
+          "id": "intro",
+          "label": "وصف القسم / Introduction",
+          "required": false,
+          "description": "وصف القسم لهذا القسم / Configure introduction for this section.",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "placeholder": "وصف القسم / Introduction",
+          "value": "افردي قميصًا مناسبًا وقارني قياساته بالجدول."
+        },
+        {
+          "id": "layout",
+          "label": "التخطيط / Composition",
+          "required": false,
+          "description": "التخطيط لهذا القسم / Configure composition for this section.",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "options": [
+            {
+              "value": "table",
+              "key": "table",
+              "label": "جدول القياسات / Measurement table"
+            },
+            {
+              "value": "selector",
+              "key": "selector",
+              "label": "حسب المقاس / Size selector"
+            }
+          ],
+          "selected": [
+            {
+              "value": "table",
+              "key": "table",
+              "label": "جدول القياسات / Measurement table"
+            }
+          ]
+        },
+        {
+          "id": "unit",
+          "label": "وحدة العرض الأولى / Initial display unit",
+          "required": false,
+          "description": "وحدة العرض الأولى لهذا القسم / Configure initial display unit for this section.",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "options": [
+            {
+              "value": "cm",
+              "key": "cm",
+              "label": "سم / Centimetres"
+            },
+            {
+              "value": "in",
+              "key": "in",
+              "label": "بوصة / Inches"
+            }
+          ],
+          "selected": [
+            {
+              "value": "cm",
+              "key": "cm",
+              "label": "سم / Centimetres"
+            }
+          ]
+        },
+        {
+          "id": "convert",
+          "label": "السماح بتبديل الوحدة / Allow unit conversion",
+          "required": false,
+          "description": "السماح بتبديل الوحدة لهذا القسم / Configure allow unit conversion for this section.",
+          "type": "boolean",
+          "format": "switch",
+          "value": true
+        },
+        {
+          "id": "initial",
+          "label": "المقاس الأول / Initial size",
+          "required": false,
+          "description": "المقاس الأول لهذا القسم / Configure initial size for this section.",
+          "type": "number",
+          "format": "number",
+          "value": 1,
+          "minimum": 1,
+          "maximum": 30,
+          "conditions": [
+            {
+              "id": "layout",
+              "operation": "=",
+              "value": "selector"
+            }
+          ]
+        },
+        {
+          "id": "across",
+          "label": "عنوان عرض الصدر / Chest label",
+          "required": false,
+          "description": "عنوان عرض الصدر لهذا القسم / Configure chest label for this section.",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "placeholder": "عنوان عرض الصدر / Chest label",
+          "value": "عرض الصدر"
+        },
+        {
+          "id": "length",
+          "label": "عنوان الطول / Length label",
+          "required": false,
+          "description": "عنوان الطول لهذا القسم / Configure length label for this section.",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "placeholder": "عنوان الطول / Length label",
+          "value": "طول القميص"
+        },
+        {
+          "id": "image",
+          "label": "رسم القياس البديل / Custom measuring illustration",
+          "required": false,
+          "description": "رسم القياس البديل لهذا القسم / Configure custom measuring illustration for this section.",
+          "type": "string",
+          "format": "image",
+          "value": ""
+        },
+        {
+          "id": "alt",
+          "label": "وصف الرسم / Illustration description",
+          "required": false,
+          "description": "وصف الرسم لهذا القسم / Configure illustration description for this section.",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "placeholder": "وصف الرسم / Illustration description",
+          "value": "طريقة قياس القميص"
+        },
+        {
+          "id": "items",
+          "label": "جدول المقاسات / Size chart",
+          "required": false,
+          "description": "جدول المقاسات لهذا القسم / Configure size chart for this section.",
+          "type": "collection",
+          "format": "collection",
+          "minLength": 0,
+          "maxLength": 30,
+          "item_label": "جدول المقاسات / Size chart",
+          "fields": [
+            {
+              "id": "size",
+              "label": "المقاس / Size",
+              "required": false,
+              "description": "المقاس لهذا القسم / Configure size for this section.",
+              "type": "string",
+              "format": "text",
+              "multilanguage": true,
+              "placeholder": "المقاس / Size",
+              "value": ""
+            },
+            {
+              "id": "width",
+              "label": "عرض الصدر بالسم / Chest width in cm",
+              "required": false,
+              "description": "عرض الصدر بالسم لهذا القسم / Configure chest width in cm for this section.",
+              "type": "number",
+              "format": "number",
+              "value": 50,
+              "minimum": 0
+            },
+            {
+              "id": "height",
+              "label": "الطول بالسم / Length in cm",
+              "required": false,
+              "description": "الطول بالسم لهذا القسم / Configure length in cm for this section.",
+              "type": "number",
+              "format": "number",
+              "value": 70,
+              "minimum": 0
+            }
+          ],
+          "value": [
+            {
+              "size": "S",
+              "width": 50,
+              "height": 68
+            },
+            {
+              "size": "M",
+              "width": 53,
+              "height": 70
+            },
+            {
+              "size": "L",
+              "width": 56,
+              "height": 72
+            }
+          ]
+        },
+        {
+          "id": "link",
+          "label": "رابط الوجهة / Destination URL",
+          "required": false,
+          "description": "رابط الوجهة لهذا القسم / Configure destination url for this section.",
+          "type": "string",
+          "format": "url",
+          "value": ""
+        },
+        {
+          "id": "cta",
+          "label": "نص الرابط / Link label",
+          "required": false,
+          "description": "نص الرابط لهذا القسم / Configure link label for this section.",
+          "type": "string",
+          "format": "text",
+          "multilanguage": true,
+          "placeholder": "نص الرابط / Link label",
+          "value": "اكتشفي المجموعة"
+        },
+        {
+          "id": "surface",
+          "label": "لون الخلفية / Background colour",
+          "required": false,
+          "description": "لون الخلفية لهذا القسم / Configure background colour for this section.",
+          "type": "string",
+          "format": "color",
+          "value": "#ffffff"
+        },
+        {
+          "id": "ink",
+          "label": "لون النص / Text colour",
+          "required": false,
+          "description": "لون النص لهذا القسم / Configure text colour for this section.",
+          "type": "string",
+          "format": "color",
+          "value": "#20201e"
+        },
+        {
+          "id": "motion_enabled",
+          "label": "تفعيل الحركة / Enable animations",
+          "type": "boolean",
+          "format": "switch",
+          "required": false,
+          "value": true
+        },
+        {
+          "id": "motion_intensity",
+          "label": "شدة الحركة / Animation intensity",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "required": false,
+          "options": [
+            {
+              "value": "subtle",
+              "key": "subtle",
+              "label": "هادئة / Subtle"
+            },
+            {
+              "value": "balanced",
+              "key": "balanced",
+              "label": "متوازنة / Balanced"
+            },
+            {
+              "value": "expressive",
+              "key": "expressive",
+              "label": "معبّرة / Expressive"
+            }
+          ],
+          "selected": [
+            {
+              "value": "balanced",
+              "key": "balanced",
+              "label": "متوازنة / Balanced"
+            }
+          ]
+        },
+        {
+          "id": "motion_speed",
+          "label": "سرعة الحركة / Animation speed",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "required": false,
+          "options": [
+            {
+              "value": "slow",
+              "key": "slow",
+              "label": "بطيئة / Slow"
+            },
+            {
+              "value": "normal",
+              "key": "normal",
+              "label": "طبيعية / Normal"
+            },
+            {
+              "value": "crisp",
+              "key": "crisp",
+              "label": "سريعة / Crisp"
+            }
+          ],
+          "selected": [
+            {
+              "value": "normal",
+              "key": "normal",
+              "label": "طبيعية / Normal"
+            }
+          ]
+        },
+        {
+          "id": "motion_style",
+          "label": "أسلوب الدخول / Entrance style",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "required": false,
+          "options": [
+            {
+              "value": "editorial",
+              "key": "editorial",
+              "label": "تحريري / Editorial"
+            },
+            {
+              "value": "architectural",
+              "key": "architectural",
+              "label": "معماري / Architectural"
+            },
+            {
+              "value": "fluid",
+              "key": "fluid",
+              "label": "انسيابي / Fluid"
+            }
+          ],
+          "selected": [
+            {
+              "value": "architectural",
+              "key": "architectural",
+              "label": "معماري / Architectural"
+            }
+          ]
+        },
+        {
+          "id": "image_reveal",
+          "label": "ظهور الصورة / Image reveal",
+          "type": "items",
+          "source": "Manual",
+          "format": "dropdown-list",
+          "required": false,
+          "options": [
+            {
+              "value": "curtain",
+              "key": "curtain",
+              "label": "ستارة / Curtain"
+            },
+            {
+              "value": "iris",
+              "key": "iris",
+              "label": "إطار / Iris"
+            },
+            {
+              "value": "scale",
+              "key": "scale",
+              "label": "تكبير ناعم / Soft scale"
+            },
+            {
+              "value": "none",
+              "key": "none",
+              "label": "بدون / None"
+            }
+          ],
+          "selected": [
+            {
+              "value": "curtain",
+              "key": "curtain",
+              "label": "ستارة / Curtain"
+            }
+          ]
+        },
+        {
+          "id": "motion_parallax",
+          "label": "تأثير العمق عند التمرير / Scroll parallax",
+          "type": "boolean",
+          "format": "switch",
+          "required": false,
+          "value": true
+        },
+        {
+          "id": "motion_hover",
+          "label": "حركة التفاعل بالماوس / Hover interactions",
+          "type": "boolean",
+          "format": "switch",
+          "required": false,
+          "value": true
+        }
+      ]
+    }
+  ]
+}

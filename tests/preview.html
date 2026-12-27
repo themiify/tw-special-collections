@@ -1,0 +1,11 @@
+<!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Twilight component visual fixture</title><style>body{margin:0;color:#181818;font:16px/1.5 Arial,Tahoma,sans-serif}</style><main></main><script type="module">
+const entries=import.meta.glob('/src/components/*/index.ts');
+const name=new URLSearchParams(location.search).get('name');
+// The Vite transform calls the registration method inherited from HTMLElement.
+// This isolated fixture captures that class without starting a merchant session.
+HTMLElement.registerSallaComponent=function(tag){customElements.define(tag,this)};
+await entries['/src/components/'+name+'/index.ts']();
+const el=document.createElement('salla-'+name);
+document.querySelector('main').append(el);
+window.section=el;
+</script></html>
